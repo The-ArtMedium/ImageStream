@@ -3,6 +3,7 @@
 ## 1.1 — December 2026
 - New export choice: Master — no visible loss (Apple ProRes 422 HQ .mov, 10-bit, uncompressed sound), for keeping or editing further
 - The export button says Export (MP4 or ProRes, depending on the choice)
+- Fixed: vertical phone videos stored sideways (with a rotation flag) are now seen as vertical, in the preview and the export
 
 ## 1.0 — December 2026
 A new LocalEdit, built for shorts.
