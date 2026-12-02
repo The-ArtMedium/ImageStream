@@ -25,6 +25,8 @@ no time and no connection to waste.
 - **Stars** (keys 1–5), filters, and the best frame of each burst
 - **White balance** — Pick Neutral and Auto Neutral; **Auto Tone**; tone and detail controls
 - **Noise reduction** measured per photo, for high ISO
+- **Brush: Lighten / Darken** — paint to dodge and burn just one place, soft strokes, undo and erase
+- **Explain each slider** — a short line under every slider says what it does and when to use it, in all 7 languages
 - **Crop** in common shapes and **straighten**
 - **Loupe**, focus **peaking** and 100 % zoom
 - **Keep edit / Last Edit** — the same look on the next photos
