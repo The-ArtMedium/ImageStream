@@ -4,7 +4,7 @@ Copyright (c) 2026 Satdiva / ImageStream (The-ArtMedium). All rights reserved.
 
 1. FREE TO USE
    Anyone may download, install and use this software free of charge,
-   for personal and professional work. Photos you make or edit with it
+   for personal and professional work. Videos you make with it
    are entirely yours.
 
 2. WHAT IS NOT ALLOWED
@@ -21,7 +21,8 @@ Copyright (c) 2026 Satdiva / ImageStream (The-ArtMedium). All rights reserved.
    permission to copy, change or redistribute it.
 
 4. THIRD-PARTY COMPONENTS
-   This software uses open-source components. Each remains under its own
+   This software uses open-source components (including Python, Qt for
+   Python / PySide6, PyAV, FFmpeg and NumPy, imageio-ffmpeg). Each remains under its own
    license, and nothing here limits the rights those licenses give you
    over those components.
 
@@ -29,7 +30,7 @@ Copyright (c) 2026 Satdiva / ImageStream (The-ArtMedium). All rights reserved.
    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
    EXPRESS OR IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE
    FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF
-   THE SOFTWARE. Always keep a backup of your original files.
+   THE SOFTWARE. Always keep a backup of your original videos.
 
 Official download: https://the-artmedium.github.io/ImageStream/
 Contact: jeenajah@gmail.com

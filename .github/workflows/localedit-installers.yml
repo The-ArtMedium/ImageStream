@@ -1,0 +1,177 @@
+name: LocalEdit Installers
+
+on:
+  push:
+    paths:
+      - 'LocalEdit/releases/LocalEdit.zip'     # a new LocalEdit.zip builds the installers by itself
+    tags:
+      - 'localedit-v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            LocalEdit/releases
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unpack the LocalEdit source
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path _src | Out-Null
+          Expand-Archive -Path LocalEdit/releases/LocalEdit.zip -DestinationPath _src
+          Copy-Item _src/LocalEdit/installer/LocalEdit.spec _src/LocalEdit/LocalEdit.spec -Force
+      - name: Install build tools
+        working-directory: _src/LocalEdit
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller pillow
+      - name: Build the program
+        working-directory: _src/LocalEdit
+        run: pyinstaller LocalEdit.spec --clean --noconfirm
+      - name: Check the built program really makes a short
+        working-directory: _src/LocalEdit
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          $p = Start-Process -FilePath dist/LocalEdit/LocalEdit.exe -ArgumentList "--selftest" -Wait -PassThru -NoNewWindow
+          if ($p.ExitCode -ne 0) { Write-Error "The built LocalEdit could not make a test short"; exit 1 }
+          Write-Host "Self-test passed"
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+      - name: Build the installer
+        working-directory: _src/LocalEdit
+        shell: pwsh
+        run: |
+          $v = (Select-String -Path app/window.py -Pattern 'APP_VERSION = "([^"]+)"').Matches[0].Groups[1].Value
+          Write-Host "LocalEdit version $v"
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=$v" installer\windows.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LocalEdit-Windows-Setup
+          path: _src/LocalEdit/dist/installer/LocalEdit-Setup-Windows.exe
+      - name: Put the Setup .exe on the Releases page (direct download)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: localedit-latest
+          name: LocalEdit (latest build)
+          files: _src/LocalEdit/dist/installer/LocalEdit-Setup-Windows.exe
+
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            LocalEdit/releases
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unpack the LocalEdit source
+        run: |
+          mkdir _src
+          unzip -q LocalEdit/releases/LocalEdit.zip -d _src
+          cp _src/LocalEdit/installer/LocalEdit.spec _src/LocalEdit/LocalEdit.spec
+      - name: Install build tools
+        working-directory: _src/LocalEdit
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller pillow
+      - name: Build the app
+        working-directory: _src/LocalEdit
+        run: pyinstaller LocalEdit.spec --clean --noconfirm
+      - name: Check the built app really makes a short
+        working-directory: _src/LocalEdit
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: dist/LocalEdit.app/Contents/MacOS/LocalEdit --selftest
+      - name: Sign with Developer ID, have Apple check it, and make the disk image
+        working-directory: _src/LocalEdit
+        env:
+          MAC_CERT_P12: ${{ secrets.MAC_CERT_P12 }}
+          MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -e
+          APP="dist/LocalEdit.app"
+          DMG="LocalEdit-macOS.dmg"
+          if [ -z "$MAC_CERT_P12" ]; then
+            echo "No Developer ID certificate in the secrets: signing ad hoc (people will see Open Anyway)."
+            codesign --force --deep --sign - "$APP"
+          else
+            # the certificate goes into a temporary keychain that only exists during this build
+            KC="$RUNNER_TEMP/signing.keychain-db"; KCPW="$(uuidgen)"
+            echo "$MAC_CERT_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+            security create-keychain -p "$KCPW" "$KC"
+            security set-keychain-settings -lut 21600 "$KC"
+            security unlock-keychain -p "$KCPW" "$KC"
+            security import "$RUNNER_TEMP/cert.p12" -k "$KC" -P "$MAC_CERT_PASSWORD" -T /usr/bin/codesign
+            security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KCPW" "$KC" > /dev/null
+            security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+            rm -f "$RUNNER_TEMP/cert.p12"
+            IDENT=$(security find-identity -v -p codesigning "$KC" | awk '/Developer ID Application/ {print $2; exit}')
+            echo "Signing as: $(security find-identity -v -p codesigning "$KC" | grep 'Developer ID Application' | head -1)"
+            ENT="$RUNNER_TEMP/entitlements.plist"
+            cat > "$ENT" <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>com.apple.security.cs.allow-unsigned-executable-memory</key><true/>
+            <key>com.apple.security.cs.disable-library-validation</key><true/>
+          </dict></plist>
+          PLIST
+            # every program piece inside the app, deepest first, then the app itself
+            find "$APP/Contents" -type f -print0 | while IFS= read -r -d '' f; do
+              if file -b "$f" | grep -q "Mach-O"; then printf '%s\t%s\n' "$(echo "$f" | tr -cd '/' | wc -c)" "$f"; fi
+            done | sort -rn | cut -f2- | while IFS= read -r f; do
+              codesign --force --timestamp --options runtime --entitlements "$ENT" --sign "$IDENT" "$f"
+            done
+            find "$APP/Contents" -type d -name "*.framework" | sort -r | while IFS= read -r fw; do
+              codesign --force --timestamp --options runtime --sign "$IDENT" "$fw" 2>/dev/null || true
+            done
+            codesign --force --timestamp --options runtime --entitlements "$ENT" --sign "$IDENT" "$APP"
+            codesign --verify --deep --strict --verbose=2 "$APP" || true
+          fi
+          mkdir -p dist/dmg
+          cp -R "$APP" dist/dmg/
+          ln -s /Applications dist/dmg/Applications
+          hdiutil create -volname "LocalEdit" -srcfolder dist/dmg -ov -format UDZO "$DMG"
+          if [ -n "$MAC_CERT_P12" ]; then
+            codesign --force --timestamp --sign "$IDENT" "$DMG"
+            # Apple checks the app (notarization); usually a few minutes
+            xcrun notarytool submit "$DMG" --apple-id "$APPLE_ID" --password "$APPLE_APP_PASSWORD" \
+              --team-id "$APPLE_TEAM_ID" --wait --output-format json > notary.json || true
+            cat notary.json
+            STATUS=$(python3 -c "import json; print(json.load(open('notary.json')).get('status',''))" || echo "")
+            SUBID=$(python3 -c "import json; print(json.load(open('notary.json')).get('id',''))" || echo "")
+            if [ "$STATUS" != "Accepted" ]; then
+              echo "Apple did not accept it. Apple's report:"
+              [ -n "$SUBID" ] && xcrun notarytool log "$SUBID" --apple-id "$APPLE_ID" --password "$APPLE_APP_PASSWORD" --team-id "$APPLE_TEAM_ID" || true
+              exit 1
+            fi
+            xcrun stapler staple "$DMG"
+            echo "Signed and notarized by Apple."
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LocalEdit-Mac-dmg
+          path: _src/LocalEdit/LocalEdit-macOS.dmg
+      - name: Put the .dmg on the Releases page (direct download)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: localedit-latest
+          name: LocalEdit (latest build)
+          body: "Mac: download the .dmg, open it, drag LocalEdit to Applications - it opens like any app. Windows: download the Setup .exe; if Windows shows a blue screen, click More info, then Run anyway."
+          files: _src/LocalEdit/LocalEdit-macOS.dmg
