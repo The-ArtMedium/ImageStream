@@ -2,6 +2,8 @@ name: LocalClip Installers
 
 on:
   push:
+    branches:
+      - main
     paths:
       - 'LocalClip/releases/LocalClip.zip'     # a new LocalClip.zip builds the installers by itself
     tags:
