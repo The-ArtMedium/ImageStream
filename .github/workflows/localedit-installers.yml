@@ -2,6 +2,8 @@ name: LocalEdit Installers
 
 on:
   push:
+    branches:
+      - main
     paths:
       - 'LocalEdit/releases/LocalEdit.zip'     # a new LocalEdit.zip builds the installers by itself
     tags:
