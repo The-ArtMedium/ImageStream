@@ -14,7 +14,7 @@ Built by [The Art Medium](https://github.com/The-ArtMedium) — for the photogra
 |------|-------------|----------|
 | 🎵 **LocalBeat** | Audio preparation — record, layer, mix offline | Windows · Mac · Linux |
 | ✂️ **LocalClip** | Video clipping and trimming — no export queue | Windows · Mac · Linux |
-| 🎬 **LocalEdit** | Video editor built for speed and simplicity | Windows · Mac · Linux |
+| 🎬 **LocalEdit** | Shorts editor — clips, vertical framing, lyrics, music, logo | Windows · Mac |
 | 📷 **LocalRAW** | RAW image processing for artists and pros | Windows · Mac · Linux |
 | 📸 **LocalShot** | Image editing for everyone — JPG, PNG, any format | Windows · Mac · Linux |
 | 🌸 **BokehProStudio** | Creative and editorial bokeh simulation | Windows · Mac · Linux |
