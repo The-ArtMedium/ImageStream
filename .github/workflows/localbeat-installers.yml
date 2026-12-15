@@ -56,6 +56,8 @@ jobs:
         with:
           node-version: 20
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin   # one app for every Mac: M1 and newer, and Intel
       - name: Install the Tauri builder
         run: npm install -g @tauri-apps/cli@^2
       - name: Make the icons for every size
@@ -70,7 +72,7 @@ jobs:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-        run: tauri build --bundles app,dmg
+        run: tauri build --target universal-apple-darwin --bundles app,dmg
       - name: Sign and have Apple check the disk image too
         env:
           MAC_CERT_P12: ${{ secrets.MAC_CERT_P12 }}
@@ -80,7 +82,7 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           set -e
-          DMG=$(ls LocalBeat/src-tauri/target/release/bundle/dmg/*.dmg | head -1)
+          DMG=$(ls LocalBeat/src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg | head -1)
           cp "$DMG" LocalBeat-macOS.dmg
           KC="$RUNNER_TEMP/dmg.keychain-db"; KCPW="$(uuidgen)"
           echo "$MAC_CERT_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
@@ -104,6 +106,7 @@ jobs:
           fi
           xcrun stapler staple LocalBeat-macOS.dmg
           spctl -a -vvv -t install LocalBeat-macOS.dmg || true
+          lipo -info LocalBeat/src-tauri/target/universal-apple-darwin/release/bundle/macos/LocalBeat.app/Contents/MacOS/* || true
           echo "Signed and notarized by Apple."
       - uses: actions/upload-artifact@v4
         with:
@@ -113,6 +116,6 @@ jobs:
         with:
           tag_name: localbeat-latest
           name: LocalBeat (latest)
-          body: "Mac: open the .dmg and drag LocalBeat to Applications. Windows: run the Setup .exe; if Windows shows a blue screen, click More info, then Run anyway."
+          body: "Mac (every Mac: M1 and newer, and older Intel Macs with macOS 11 or newer): open the .dmg and drag LocalBeat to Applications. Windows: run the Setup .exe; if Windows shows a blue screen, click More info, then Run anyway."
           files: LocalBeat-macOS.dmg
           make_latest: false
