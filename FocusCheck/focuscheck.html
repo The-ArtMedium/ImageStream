@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FocusCheck — Culling & Sharpness Recovery</title>
+<title>FocusCheck — Keep the sharp ones. Edit anywhere.</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -158,17 +158,17 @@
        alt="FocusCheck">
   <div class="hero-content">
     <h1>Focus<span>Check</span></h1>
-    <p class="tagline">Scan. Score. Select. Recover. Keep the sharp. Drop the rest.</p>
+    <p class="tagline">Keep the sharp ones. Edit anywhere.</p>
     <div class="badges">
-      <span class="badge gold">Free Forever</span>
-      <span class="badge">Offline</span>
-      <span class="badge green">RAW Support</span>
-      <span class="badge blue">EXIF Blur Detection</span>
-      <span class="badge purple">Batch Recovery</span>
-      <span class="badge gold">Contact Sheet</span>
-      <span class="badge">Split Compare</span>
+      <span class="badge gold">Version 1.0</span>
+      <span class="badge gold">Free</span>
+      <span class="badge">Offline · nothing uploaded</span>
+      <span class="badge green">Faces &amp; eyes decide</span>
+      <span class="badge green">RAW + JPEG</span>
+      <span class="badge blue">Lightroom · Capture One · Photo Mechanic</span>
+      <span class="badge purple">Best of each burst</span>
       <span class="badge gold">7 Languages</span>
-      <span class="badge">Windows · Mac · Linux</span>
+      <span class="badge">Mac (signed by Apple) · Windows</span>
     </div>
   </div>
 </div>
@@ -178,93 +178,66 @@
   <p class="section-title">Download</p>
   <div class="download-grid">
     <div class="download-card">
-      <span class="platform-icon">🪟</span>
-      <div class="platform-name">Windows</div>
-      <div class="platform-info">Windows 10 / 11 · 64-bit</div>
-      <a class="download-btn"
-         href="https://github.com/The-ArtMedium/ImageStream/releases/download/focuscheck-v0.5.0/FocusCheck-focuscheck-v0.5.0-Windows.zip">
-        Download .zip
-      </a>
-    </div>
-    <div class="download-card">
       <span class="platform-icon">🍎</span>
       <div class="platform-name">Mac</div>
-      <div class="platform-info">macOS 11+ · Apple Silicon &amp; Intel</div>
+      <div class="platform-info">macOS 11+ · Apple Silicon (M1 and newer) · signed and checked by Apple</div>
       <a class="download-btn"
-         href="https://github.com/The-ArtMedium/ImageStream/releases/download/focuscheck-v0.5.0/FocusCheck-focuscheck-v0.5.0-Mac.zip">
-        Download .zip
+         href="https://github.com/The-ArtMedium/ImageStream/releases/download/focuscheck-latest/FocusCheck-macOS.dmg">
+        Download .dmg
       </a>
     </div>
     <div class="download-card">
-      <span class="platform-icon">🐧</span>
-      <div class="platform-name">Linux</div>
-      <div class="platform-info">Ubuntu 20.04+ · Debian · Arch</div>
+      <span class="platform-icon">🪟</span>
+      <div class="platform-name">Windows</div>
+      <div class="platform-info">Windows 10 / 11 · 64-bit · installer</div>
       <a class="download-btn"
-         href="https://github.com/The-ArtMedium/ImageStream/releases/download/focuscheck-v0.5.0/FocusCheck-focuscheck-v0.5.0-Linux.zip">
-        Download .zip
+         href="https://github.com/The-ArtMedium/ImageStream/releases/download/focuscheck-latest/FocusCheck-Setup-Windows.exe">
+        Download Setup .exe
       </a>
     </div>
   </div>
+  <p style="margin-top:18px; color:var(--text3); font-size:0.88rem; text-align:center;">
+    Mac: open the .dmg and drag FocusCheck to Applications. Windows: if a blue window appears, click <em>More info</em>, then <em>Run anyway</em>.
+  </p>
+</div>
+
+<div class="divider"></div>
+
+<!-- WHO IT IS FOR -->
+<div class="section">
+  <p class="section-title">For photographers who keep their own editor</p>
+  <h2 class="section-heading">Cull in minutes. Then edit where you always edit.</h2>
+  <p style="color:var(--text2); line-height:1.7; margin-top:14px;">
+    FocusCheck does one job: it looks at a whole shoot and tells you which photos are sharp.
+    It does not ask you to change your editor. When it is done, the result goes to Lightroom Classic,
+    Capture One, Photo Mechanic, Bridge, LocalRAW — or simply into folders.
+  </p>
 </div>
 
 <div class="divider"></div>
 
 <!-- HOW IT WORKS -->
 <div class="section">
-  <p class="section-title">How It Works</p>
+  <p class="section-title">Three groups</p>
   <div class="sort-grid">
     <div class="sort-card sharp">
       <span class="sort-icon">✅</span>
-      <div class="sort-title sharp">sharp/</div>
-      <div class="sort-desc">In focus. Keepers. Ready to edit. Recovered images land here too.</div>
+      <div class="sort-title sharp">In focus</div>
+      <div class="sort-desc">The keepers. Green label in your editor.</div>
     </div>
     <div class="sort-card fixable">
       <span class="sort-icon">🔧</span>
-      <div class="sort-title fixable">fixable/</div>
-      <div class="sort-desc">Soft but worth recovering. The recovery panel opens automatically for these.</div>
+      <div class="sort-title fixable">Fixable</div>
+      <div class="sort-desc">A little soft. Worth a look, maybe worth saving. Yellow label.</div>
     </div>
     <div class="sort-card reject">
       <span class="sort-icon">🗑</span>
-      <div class="sort-title reject">rejected/</div>
-      <div class="sort-desc">Too soft to rescue. Try recovery first — then delete the whole folder in one click.</div>
+      <div class="sort-title reject">Rejected</div>
+      <div class="sort-desc">Too soft. Red label and Lightroom's Rejected flag — or straight to the Trash.</div>
     </div>
   </div>
   <p style="margin-top:20px; color:var(--text3); font-size:0.9rem; text-align:center;">
-    Your originals are never touched. Everything is copied. You decide what to remove.
-  </p>
-</div>
-
-<div class="divider"></div>
-
-<!-- EXIF BLUR DETECTION -->
-<div class="section">
-  <p class="section-title">EXIF Blur Detection</p>
-  <h2 class="section-heading">Motion blur ≠ focus error</h2>
-  <p style="color:var(--text2); line-height:1.7; max-width:680px;">
-    Most culling tools treat all soft images the same. FocusCheck reads the shutter speed from your EXIF data and applies a different recovery strategy depending on what actually caused the softness.
-  </p>
-  <div class="blur-grid">
-    <div class="blur-card motion">
-      <span class="blur-symbol">〜</span>
-      <div class="blur-name motion">Motion Blur</div>
-      <div class="blur-desc">
-        Shot at <strong>1/250s or slower</strong>. The subject moved faster than the shutter.
-        FocusCheck uses <strong>directional edge enhancement</strong> — better suited to recover
-        movement smear than a radial filter.
-      </div>
-    </div>
-    <div class="blur-card focus">
-      <span class="blur-symbol">⊙</span>
-      <div class="blur-name focus">Focus Error</div>
-      <div class="blur-desc">
-        Shot at <strong>faster than 1/250s</strong>. The subject was still but the focus missed.
-        FocusCheck uses <strong>radial unsharp mask</strong> — the right tool for pulling
-        detail back from a soft focus plane.
-      </div>
-    </div>
-  </div>
-  <p style="margin-top:16px; color:var(--text3); font-size:0.88rem;">
-    Shutter speed and blur type shown in the info bar for every image. List shows 〜 for motion · ⊙ for focus.
+    Your photos are never changed. You can move any photo to another group with one key: 1, 2 or 3.
   </p>
 </div>
 
@@ -272,123 +245,84 @@
 
 <!-- FEATURES -->
 <div class="section">
-  <p class="section-title">Features</p>
+  <p class="section-title">What it sees</p>
   <div class="feature-grid">
-
     <div class="feature-card">
-      <span class="feature-icon">🗂</span>
-      <div class="feature-title">Contact Sheet Selection</div>
+      <span class="feature-icon">🙂</span>
+      <div class="feature-title">Faces and eyes decide</div>
       <div class="feature-desc">
-        Sharp images copy automatically. Fixable and rejected go to a
-        <strong>tap-to-select grid first</strong>. An image can be technically
-        recoverable but still be a bad photo — wrong moment, bad composition.
-        Deselect it. Only what you choose gets copied.
-        <strong>Storage saved before it's ever used.</strong>
+        When there are people, sharpness is measured <strong>on the faces and eyes</strong>, not on the background.
+        A small face finder runs on your computer. For landscapes, objects and horses without riders, the whole photo is judged.
       </div>
     </div>
-
     <div class="feature-card">
-      <div class="feature-title">Auto-Calibrated Thresholds</div>
+      <span class="feature-icon">🎯</span>
+      <div class="feature-title">Focus behind the person</div>
       <div class="feature-desc">
-        No fixed global number. FocusCheck scores your whole folder first,
-        then <strong>sets sharp / fixable / rejected thresholds relative to your actual shoot</strong>.
-        A dark arena shoot and a bright outdoor shoot are judged on their own terms.
+        When the background is sharper than the face, FocusCheck says so: <strong>the focus landed behind</strong>.
       </div>
     </div>
-
     <div class="feature-card">
-      <span class="feature-icon">🎚</span>
-      <div class="feature-title">Laplacian-Guided Recovery</div>
+      <span class="feature-icon">💨</span>
+      <div class="feature-title">Movement or missed focus</div>
       <div class="feature-desc">
-        The recovery strength slider is <strong>pre-set from the score deficit</strong> —
-        how far below the sharp threshold this image sits.
-        Three tiers: Gentle · Medium · Strong.
-        Each driven by the actual numbers, not a guess.
+        It reads the shutter speed: slow shutter, <strong>probably movement</strong>; fast shutter, <strong>probably missed focus</strong>.
       </div>
     </div>
-
     <div class="feature-card">
-      <span class="feature-icon">⧉</span>
-      <div class="feature-title">Split Compare</div>
+      <span class="feature-icon">⚖️</span>
+      <div class="feature-title">Judged by the shoot itself</div>
       <div class="feature-desc">
-        Left half original · right half recovered · white divider.
-        <strong>Judge instantly</strong> whether the recovery helped or added noise
-        before you commit to saving.
+        No fixed number. The limits are <strong>set by each shoot</strong>, so a dark arena and a sunny beach are both judged fairly.
       </div>
     </div>
-
     <div class="feature-card">
-      <span class="feature-icon">⚡</span>
-      <div class="feature-title">Batch Recovery</div>
+      <span class="feature-icon">★</span>
+      <div class="feature-title">Best of each burst</div>
       <div class="feature-desc">
-        Apply recovery to <strong>all fixable images in one click</strong>.
-        Each image uses its own score-calibrated parameters.
-        Runs in the background — UI stays live.
+        Photos taken less than a second apart are a burst. The sharpest is marked <strong>BEST</strong>;
+        one click shows only the best of each burst.
       </div>
     </div>
-
     <div class="feature-card">
-      <span class="feature-icon">👁</span>
-      <div class="feature-title">Preview Before Commit</div>
+      <span class="feature-icon">✋</span>
+      <div class="feature-title">You have the last word</div>
       <div class="feature-desc">
-        Preview recovery on the full image before saving.
-        Then switch to Split Compare for side-by-side judgment.
-        Apply only when you are satisfied.
+        Select photos, press <strong>1</strong>, <strong>2</strong> or <strong>3</strong>. Your choice stays,
+        even when you check the folder again. <strong>0</strong> gives it back to the measurement.
       </div>
     </div>
+  </div>
+</div>
 
+<div class="divider"></div>
+
+<!-- HAND OFF -->
+<div class="section">
+  <p class="section-title">Take it to your editor</p>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <span class="feature-icon">🏷</span>
+      <div class="feature-title">Color labels</div>
+      <div class="feature-desc">
+        A small <code>.xmp</code> file next to each RAW: <strong>Green, Yellow, Red</strong>.
+        Read by Lightroom Classic, Bridge, Capture One and Photo Mechanic. If the photos are already in Lightroom:
+        <em>Metadata › Read Metadata from Files</em>. Existing Lightroom edits in the .xmp are kept.
+      </div>
+    </div>
     <div class="feature-card">
       <span class="feature-icon">📁</span>
-      <div class="feature-title">Open Results Folder</div>
+      <div class="feature-title">Folders</div>
       <div class="feature-desc">
-        One button opens <code>FocusCheck_Results/</code> in your file manager.
-        Drag your <code>sharp/</code> folder straight into your editor.
-        No hunting through the original folder.
+        Copy or move the groups you choose into folders — In focus, Fixable, Rejected. Works for JPEG too.
+        Only the best of each burst, if you like.
       </div>
     </div>
-
-  </div>
-</div>
-
-<div class="divider"></div>
-
-<!-- WORKFLOW -->
-<div class="section">
-  <p class="section-title">The Workflow</p>
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-content">
-        <div class="step-title">Open your shoot folder</div>
-        <div class="step-desc">FocusCheck scores every image. Auto-calibrates thresholds to this shoot. Copies everything into sharp / fixable / rejected.</div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <div class="step-content">
-        <div class="step-title">Review fixable images</div>
-        <div class="step-desc">Auto-jumps to first fixable. Recovery panel is pre-loaded with the right strength and strategy for each image based on its score and EXIF data.</div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <div class="step-content">
-        <div class="step-title">Preview · Split · Apply or Batch</div>
-        <div class="step-desc">Preview individually. Use Split Compare to judge. Apply one at a time or hit Batch to process all fixable images at once.</div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">4</div>
-      <div class="step-content">
-        <div class="step-title">Delete rejected in one click</div>
-        <div class="step-desc">Delete All Rejected wipes the rejected folder. Space freed instantly.</div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">5</div>
-      <div class="step-content">
-        <div class="step-title">Open Results Folder — start editing</div>
-        <div class="step-desc">Your sharp/ folder contains keepers and recovered images. Open it straight from FocusCheck and drag into LocalShot, LocalRAW, or any editor.</div>
+    <div class="feature-card">
+      <span class="feature-icon">🗑</span>
+      <div class="feature-title">Rejected to the Trash</div>
+      <div class="feature-desc">
+        One click, after a question. They can still be taken back from the Trash.
       </div>
     </div>
   </div>
@@ -396,36 +330,16 @@
 
 <div class="divider"></div>
 
-<!-- RUN FROM SOURCE -->
+<!-- SUITE -->
 <div class="section">
-  <p class="section-title">Run from Source</p>
-  <div class="deps">
-    <h4>Dependencies</h4>
-    <div class="dep-row">
-      <div class="dep-name">opencv-python</div>
-      <div class="dep-desc">Laplacian variance scoring</div>
-      <span class="dep-badge req">Required</span>
-    </div>
-    <div class="dep-row">
-      <div class="dep-name">Pillow</div>
-      <div class="dep-desc">Image loading, preview, recovery, EXIF reading</div>
-      <span class="dep-badge req">Required</span>
-    </div>
-    <div class="dep-row">
-      <div class="dep-name">rawpy</div>
-      <div class="dep-desc">RAW format support — CR2, NEF, ARW, DNG, RAF, ORF, RW2, CR3</div>
-      <span class="dep-badge opt">Optional</span>
-    </div>
-  </div>
-<pre><code># Required
-pip install opencv-python Pillow
-
-# Optional — enables RAW support
-pip install rawpy
-
-# Run
-python focus_check.py</code></pre>
-  <p style="margin-top:14px; color:var(--text3); font-size:0.88rem;">Python 3.8+  ·  tkinter included in standard Python</p>
+  <p class="section-title">Part of the suite</p>
+  <h2 class="section-heading">One memory for all the tools</h2>
+  <p style="color:var(--text2); line-height:1.7; margin-top:14px;">
+    FocusCheck writes what it finds to the suite's shared memory on your computer
+    (<code>Documents/LocalSuite</code>). Open the folder in <a style="color:var(--blue)" href="../LocalRAW/localraw.html">LocalRAW</a>
+    and the groups are already there; give stars in LocalRAW and FocusCheck passes them on to your other editor.
+    Nothing leaves your computer.
+  </p>
 </div>
 
 <div class="divider"></div>
@@ -449,10 +363,9 @@ python focus_check.py</code></pre>
 <!-- FOOTER -->
 <footer>
   <p>FocusCheck is part of the <a href="https://the-artmedium.github.io/ImageStream/">ImageStream Local Suite</a></p>
-  <p style="margin-top:8px;">Built by <a href="https://github.com/The-ArtMedium">The Art Medium</a> · Free forever · No cloud · No tracking</p>
-  <p style="margin-top:8px; font-size:0.8rem;">Free to use · Not for redistribution or resale · All rights reserved · <a href="mailto:jeenajah@gmail.com">jeenajah@gmail.com</a></p>
+  <p style="margin-top:8px;">Built by <a href="https://github.com/The-ArtMedium">The Art Medium</a> · Free · No cloud · No tracking · <a href="https://ko-fi.com/satdiva">Support on Ko-fi</a></p>
+  <p style="margin-top:8px; font-size:0.8rem;">Free to use · Not for modification, redistribution or resale · All rights reserved · <a href="mailto:jeenajah@gmail.com">jeenajah@gmail.com</a></p>
 </footer>
 
 </body>
 </html>
-

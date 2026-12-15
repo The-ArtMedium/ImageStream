@@ -21,9 +21,10 @@ Copyright (c) 2026 Satdiva / ImageStream (The-ArtMedium). All rights reserved.
    permission to copy, change or redistribute it.
 
 4. THIRD-PARTY COMPONENTS
-   This software uses open-source components. Each remains under its own
-   license, and nothing here limits the rights those licenses give you
-   over those components.
+   This software uses open-source components (including Python, Qt for
+   Python / PySide6, rawpy / LibRaw, NumPy, OpenCV, Pillow, piexif and
+   Send2Trash). Each remains under its own license, and nothing here
+   limits the rights those licenses give you over those components.
 
 5. NO WARRANTY
    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
