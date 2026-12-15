@@ -8,6 +8,7 @@ Part of the [ImageStream Local Suite](https://the-artmedium.github.io/ImageStrea
 
 ## Download
 - **Mac:** [FocusCheck-macOS.dmg](https://github.com/The-ArtMedium/ImageStream/releases/download/focuscheck-latest/FocusCheck-macOS.dmg) — signed and checked by Apple. Open it, drag FocusCheck to Applications.
+- **Older Mac with an Intel chip** (macOS 12 or newer): [FocusCheck-macOS-Intel.dmg](https://github.com/The-ArtMedium/ImageStream/releases/download/focuscheck-latest/FocusCheck-macOS-Intel.dmg)
 - **Windows:** [FocusCheck-Setup-Windows.exe](https://github.com/The-ArtMedium/ImageStream/releases/download/focuscheck-latest/FocusCheck-Setup-Windows.exe) — if Windows shows a blue screen, click *More info*, then *Run anyway*.
 
 ## How it works
