@@ -6,7 +6,6 @@ on:
   push:
     branches:
       - main
-      - localbeat-1.0
     paths:
       - 'LocalBeat/src/**'
       - 'LocalBeat/src-tauri/**'
