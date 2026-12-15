@@ -69,7 +69,16 @@ jobs:
           files: _src/LocalEdit/dist/installer/LocalEdit-Setup-Windows.exe
 
   mac:
-    runs-on: macos-latest
+    # two Mac builds: Apple Silicon (M1 and newer) and Intel (older Macs)
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-latest
+            dmg: LocalEdit-macOS.dmg
+          - runner: macos-15-intel
+            dmg: LocalEdit-macOS-Intel.dmg
+    runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -89,6 +98,16 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt pyinstaller pillow
+      - name: Older Macs (Intel) - use library builds that run on macOS 12 and newer
+        if: matrix.runner == 'macos-15-intel'
+        working-directory: _src/LocalEdit
+        run: |
+          # the newest builds of some libraries need macOS 14 or 15 on Intel; these run on 12+
+          SP=$(python -c "import sysconfig; print(sysconfig.get_paths()['purelib'])")
+          pip uninstall -y -r requirements.txt PySide6-Essentials PySide6-Addons shiboken6 opencv-python-headless opencv-contrib-python numpy || true
+          pip install --upgrade --only-binary=:all: --platform macosx_12_0_x86_64 --python-version 3.12 \
+            --implementation cp --target "$SP" -r requirements.txt
+          pip list
       - name: Build the app
         working-directory: _src/LocalEdit
         run: pyinstaller LocalEdit.spec --clean --noconfirm
@@ -97,6 +116,19 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: dist/LocalEdit.app/Contents/MacOS/LocalEdit --selftest
+      - name: Older Macs (Intel) - check every part of the app runs on macOS 12
+        if: matrix.runner == 'macos-15-intel'
+        working-directory: _src/LocalEdit
+        run: |
+          bad=0
+          while IFS= read -r -d '' f; do
+            if file -b "$f" | grep -q Mach-O; then
+              v=$(otool -l "$f" | awk '/LC_BUILD_VERSION/{b=1} b&&/minos/{print $2; exit} /LC_VERSION_MIN_MACOSX/{getline; getline; print $2; exit}')
+              if [ -n "$v" ] && [ "$(printf '%s\n12.0\n' "$v" | sort -V | tail -1)" != "12.0" ]; then echo "needs macOS $v: $f"; bad=1; fi
+            fi
+          done < <(find "dist/LocalEdit.app" -type f -print0)
+          if [ "$bad" = 1 ]; then echo "Some parts need a newer macOS than 12"; exit 1; fi
+          echo "Every part runs on macOS 12 or newer"
       - name: Sign with Developer ID, have Apple check it, and make the disk image
         working-directory: _src/LocalEdit
         env:
@@ -108,7 +140,7 @@ jobs:
         run: |
           set -e
           APP="dist/LocalEdit.app"
-          DMG="LocalEdit-macOS.dmg"
+          DMG="${{ matrix.dmg }}"
           if [ -z "$MAC_CERT_P12" ]; then
             echo "No Developer ID certificate in the secrets: signing ad hoc (people will see Open Anyway)."
             codesign --force --deep --sign - "$APP"
@@ -168,12 +200,12 @@ jobs:
           fi
       - uses: actions/upload-artifact@v4
         with:
-          name: LocalEdit-Mac-dmg
-          path: _src/LocalEdit/LocalEdit-macOS.dmg
+          name: LocalEdit-Mac-dmg-${{ matrix.runner }}
+          path: _src/LocalEdit/${{ matrix.dmg }}
       - name: Put the .dmg on the Releases page (direct download)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: localedit-latest
           name: LocalEdit (latest build)
-          body: "Mac: download the .dmg, open it, drag LocalEdit to Applications - it opens like any app. Windows: download the Setup .exe; if Windows shows a blue screen, click More info, then Run anyway."
-          files: _src/LocalEdit/LocalEdit-macOS.dmg
+          body: "Mac with M1 or newer: LocalEdit-macOS.dmg. Older Mac with Intel: LocalEdit-macOS-Intel.dmg (macOS 12 or newer). Download the .dmg, open it, drag LocalEdit to Applications - it opens like any app. Windows: download the Setup .exe; if Windows shows a blue screen, click More info, then Run anyway."
+          files: _src/LocalEdit/${{ matrix.dmg }}
