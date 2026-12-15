@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - focuscheck-1.0
     paths:
       - 'FocusCheck/releases/FocusCheck.zip'     # a new FocusCheck.zip builds the installers by itself
     tags:
