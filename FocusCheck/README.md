@@ -13,7 +13,7 @@ Part of the [ImageStream Local Suite](https://the-artmedium.github.io/ImageStrea
 ## How it works
 1. **Choose folder…** (or drag a folder onto the window). RAW (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2…) and JPEG, PNG, TIFF.
 2. **Check focus.** When there are people, sharpness is measured on the faces and eyes (a small face finder that runs on the computer). Otherwise on the whole photo. The limits are set by the shoot itself, so a dark arena and a sunny beach are each judged fairly.
-3. **Correct anything:** select photos, press **1** (In focus), **2** (Fixable), **3** (Rejected). **0** gives the choice back to the measurement.
+3. **Correct anything:** select photos, press **G** (In focus, green), **Y** (Fixable, yellow), **R** (Rejected, red) — the same keys as LocalRAW. *Back to the measured group* gives the choice back to the measurement.
 4. **Take it to your editor:**
    - **Color labels** — a small `.xmp` file next to each RAW: In focus = Green, Fixable = Yellow, Rejected = Red (and Lightroom's Rejected flag). Read by Lightroom Classic, Bridge, Capture One and Photo Mechanic. If the photos were already in Lightroom: *Metadata › Read Metadata from Files*.
    - **Copy or move into folders** — one folder per group; `.xmp` files travel with the photos.
