@@ -29,6 +29,7 @@ function toast(text, kind = "ok") {
 }
 
 function openModal(html) {
+  $("modalContent").style.maxWidth = "";
   $("modalContent").innerHTML = html;
   $("modalOverlay").classList.remove("hidden");
   const first = $("modalContent").querySelector("button, input, select");
@@ -656,6 +657,33 @@ function openHelp() {
     <label class="check"><input type="checkbox" ${localStorage.getItem("localbeat_qs") !== "off" ? "checked" : ""}
       onchange="localStorage.setItem('localbeat_qs', this.checked ? 'on' : 'off')"/> ${t("qsShow")}</label>
     <button class="btn btn--wide btn--accent" onclick="closeModal()">✓ ${t("gotIt")}</button>`);
+}
+
+// 📖 the one-page picture guide (manuals/LocalBeat-how-to-use-XX.html), shown inside the app so it
+// works without internet; Print, or open the same page online in the web browser.
+const GUIDE_ONLINE = "https://the-artmedium.github.io/ImageStream/manuals/";
+function openGuide() {
+  const code = (LANGUAGES[currentLang] ? currentLang : "en").toUpperCase();
+  const file = `LocalBeat-how-to-use-${code}.html`;
+  openModal(`<div class="guide-bar">
+      <button class="btn btn--accent" onclick="printGuide()">${t("howToPrint")}</button>
+      <button class="btn" onclick="openLink(GUIDE_ONLINE + '${file}')">🌐 ${t("howToOnline")}</button>
+      <button class="btn" onclick="closeModal()">${t("close")}</button></div>
+    <iframe id="guideFrame" class="guide-frame" src="manuals/${file}" title="${t("howTo")}"></iframe>`);
+  $("modalContent").style.maxWidth = "900px";
+  const f = $("guideFrame");
+  f.addEventListener("load", () => {
+    try {
+      const d = f.contentDocument;
+      d.body.classList.add("shot");                       // hide the page's own print button
+      d.body.style.zoom = Math.min(1, (f.clientWidth - 8) / 800);
+    } catch (e) { /* shown as it is */ }
+  });
+}
+function printGuide() {
+  const f = $("guideFrame");
+  try { f.contentDocument.body.style.zoom = 1; f.contentWindow.focus(); f.contentWindow.print(); }
+  catch (e) { openLink(GUIDE_ONLINE + f.getAttribute("src").split("/").pop()); }
 }
 
 function setMode(mode) { document.documentElement.setAttribute("data-mode", mode); localStorage.setItem("localbeat_mode", mode); }

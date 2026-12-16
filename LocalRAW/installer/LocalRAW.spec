@@ -9,8 +9,9 @@ a = Analysis(
         ('resources/style.qss', 'resources'),
         ('resources/translations/*.json', 'resources/translations'),
         ('resources/models/*', 'resources/models'),          # the small offline face finder
+        ('resources/manuals/*', 'resources/manuals'),        # 📖 the one-page picture guides
     ],
-    hiddenimports=['rawpy', 'cv2', 'numpy', 'PIL', 'piexif'],
+    hiddenimports=['rawpy', 'cv2', 'numpy', 'PIL', 'piexif', 'exifread'],
     hookspath=[],
     runtime_hooks=[],
     excludes=[],

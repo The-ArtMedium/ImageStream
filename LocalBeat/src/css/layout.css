@@ -93,3 +93,7 @@ select { background: var(--bg-secondary); color: var(--text-primary); border: 1p
 body.dropping .drop-hint { display: flex; position: fixed; inset: 12px; border: 3px dashed var(--accent); border-radius: 12px;
   align-items: center; justify-content: center; font-size: 1.6em; font-weight: 800; color: var(--accent); background: rgba(0,0,0,0.6); z-index: 500; pointer-events: none; }
 .hidden { display: none !important; }
+
+/* 📖 the one-page picture guide */
+.guide-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.guide-frame { width: min(860px, 86vw); height: 74vh; border: 0; border-radius: 8px; background: #fff; display: block; }

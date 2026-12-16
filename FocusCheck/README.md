@@ -1,4 +1,4 @@
-# FocusCheck 1.0
+# FocusCheck 1.1
 
 **Keep the sharp ones. Edit anywhere.**
 
@@ -8,7 +8,6 @@ Part of the [ImageStream Local Suite](https://the-artmedium.github.io/ImageStrea
 
 ## Download
 - **Mac:** [FocusCheck-macOS.dmg](https://github.com/The-ArtMedium/ImageStream/releases/download/focuscheck-latest/FocusCheck-macOS.dmg) — signed and checked by Apple. Open it, drag FocusCheck to Applications.
-- **Older Mac with an Intel chip** (macOS 12 or newer): [FocusCheck-macOS-Intel.dmg](https://github.com/The-ArtMedium/ImageStream/releases/download/focuscheck-latest/FocusCheck-macOS-Intel.dmg)
 - **Windows:** [FocusCheck-Setup-Windows.exe](https://github.com/The-ArtMedium/ImageStream/releases/download/focuscheck-latest/FocusCheck-Setup-Windows.exe) — if Windows shows a blue screen, click *More info*, then *Run anyway*.
 
 ## How it works
@@ -19,6 +18,7 @@ Part of the [ImageStream Local Suite](https://the-artmedium.github.io/ImageStrea
    - **Color labels** — a small `.xmp` file next to each RAW: In focus = Green, Fixable = Yellow, Rejected = Red (and Lightroom's Rejected flag). Read by Lightroom Classic, Bridge, Capture One and Photo Mechanic. If the photos were already in Lightroom: *Metadata › Read Metadata from Files*.
    - **Copy or move into folders** — one folder per group; `.xmp` files travel with the photos.
    - **Rejected to the Trash** — they can still be taken back from the Trash.
+   - **Add to my archive** — the folder goes into your archive on this computer; [LocalArchive](https://the-artmedium.github.io/ImageStream/LocalArchive/localarchive.html) searches it and exports it to Excel.
 
 What it also tells you: focus landed behind the person · slow shutter, probably movement · fast shutter, probably missed focus · ★ BEST frame of each burst.
 

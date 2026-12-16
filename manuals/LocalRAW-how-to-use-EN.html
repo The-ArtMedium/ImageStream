@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LocalRAW — how to use it</title><style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { --tx: 14.5px; }
+body { font-family: "Nunito", "Segoe UI", "Helvetica Neue", Arial, "Noto Sans Arabic", "Noto Sans Devanagari", "Noto Sans CJK SC",
+       "Microsoft YaHei", "PingFang SC", "Nirmala UI", sans-serif; color: #1d1d1f; background: #e9e9ec; }
+.sheet { width: 210mm; height: 297mm; padding: 12mm 13mm 10mm; display: flex; flex-direction: column; overflow: hidden;
+         background: #fff; margin: 0 auto; }
+header { display: flex; align-items: center; gap: 14px; margin-bottom: 6mm; }
+header .icon { width: 62px; height: 62px; flex: none; }
+header h1 { font-size: 34px; letter-spacing: -0.5px; direction: ltr; unicode-bidi: isolate; }
+header h1 span { color: #e0901a; }
+header p { font-size: 16px; color: #555; margin-top: 2px; }
+.steps { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto 1fr; gap: 5mm; flex: 1; min-height: 0; }
+.step { border: 2.5px solid #222; border-radius: 16px; padding: 4mm 4.5mm; display: flex; flex-direction: column; min-height: 0; }
+.step.wide { grid-column: 1 / span 2; }
+.num { display: inline-flex; width: 36px; height: 36px; border-radius: 50%; background: #f5a623; color: #1d1d1f;
+       font-weight: 800; font-size: 21px; align-items: center; justify-content: center; border: 2.5px solid #222; flex: none; }
+.title { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; margin-bottom: 2mm; }
+.text { font-size: var(--tx); line-height: 1.45; color: #333; }
+.text p + p { margin-top: 1mm; }
+.pic { flex: 1; margin-top: 2mm; min-height: 20mm; position: relative; }
+.pic svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wide .pic { flex: none; height: 31mm; }
+svg { direction: ltr; }
+svg text { font-family: inherit; }
+.good { margin-top: 5mm; border-radius: 14px; background: #fff6e5; border: 2px dashed #e0901a; padding: 3.5mm 5mm;
+        display: flex; gap: 6mm; font-size: 13.5px; justify-content: space-between; }
+.good > div { flex: 1; }
+.good b { display: block; font-size: 15px; }
+footer { margin-top: 4mm; font-size: 11.5px; color: #777; display: flex; justify-content: space-between; }
+.key { display: inline-block; min-width: 24px; padding: 0 6px; border: 2px solid #222; border-radius: 6px; text-align: center;
+       font-weight: 800; background: #f4f4f4; direction: ltr; unicode-bidi: isolate; }
+.printbtn { position: fixed; top: 14px; right: 14px; font: 700 16px sans-serif; padding: 10px 18px; border-radius: 10px;
+            border: 2.5px solid #222; background: #f5a623; cursor: pointer; }
+[dir=rtl] .printbtn { right: auto; left: 14px; }
+@media print { body { background: #fff; } .printbtn { display: none; } .sheet { margin: 0; } }
+.shot .printbtn { display: none; }
+</style></head>
+<body>
+<button class="printbtn" onclick="window.print()">🖨 Print</button>
+<div class="sheet">
+  <header><svg class="icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="60" height="60" rx="14" fill="#1d1d1f"/>
+<circle cx="32" cy="32" r="19" fill="none" stroke="#f5a623" stroke-width="4"/>
+<g stroke="#f5a623" stroke-width="3"><path d="M32 13 L40 30"/><path d="M50 30 L37 40"/><path d="M42 49 L27 45"/><path d="M15 40 L24 27"/><path d="M19 19 L33 20"/></g>
+<text x="32" y="60" font-size="10" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial">RAW</text></svg>
+    <div><h1>Local<span>RAW</span></h1><p>Develops your photos — light, colour, brush and crop — on your own computer.</p></div>
+  </header>
+  <div class="steps"><div class="step"><div class="title"><span class="num">1</span> Open your photos</div><div class="text">Press <b>Import Folder</b> and pick a folder. Your photos appear in the strip, in shooting order.</div><div class="pic"><svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="292" height="142" rx="12" fill="#f4f4f4" stroke="#222" stroke-width="2.5"/><rect x="18" y="18" width="236" height="42" rx="9" fill="#fff" stroke="#222" stroke-width="2.5"/><text x="136.0" y="44.76" font-size="16" font-weight="800" text-anchor="middle" data-w="222">📂 Import Folder</text><rect x="22" y="82" width="46" height="46" rx="6" fill="#cfe3f5" stroke="#222" stroke-width="2.5"/><rect x="76" y="82" width="46" height="46" rx="6" fill="#f5d6a8" stroke="#222" stroke-width="2.5"/><rect x="130" y="82" width="46" height="46" rx="6" fill="#cde8c5" stroke="#222" stroke-width="2.5"/><rect x="184" y="82" width="46" height="46" rx="6" fill="#e7d1f0" stroke="#222" stroke-width="2.5"/><rect x="238" y="82" width="46" height="46" rx="6" fill="#cfe3f5" stroke="#222" stroke-width="2.5"/><path transform="translate(236 44) scale(0.75)" d="M0 0 l18 40 l7 -14 l15 14 l7 -7 l-15 -14 l15 -6 z" fill="#f5a623" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/></svg></div></div><div class="step"><div class="title"><span class="num">2</span> Find the sharp ones</div><div class="text">Press <b>🔍  Check Focus of Folder</b>. Each photo gets a colour: <b>green</b> in focus, <b>yellow</b> fixable, <b>red</b> rejected.</div><div class="pic"><svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="292" height="142" rx="12" fill="#f4f4f4" stroke="#222" stroke-width="2.5"/><rect x="14" y="14" width="272" height="34" rx="9" fill="#f5a623" stroke="#222" stroke-width="2.5"/><text x="150.0" y="36.4" font-size="15" font-weight="800" text-anchor="middle" data-w="258">🔍  Check Focus of Folder</text><rect x="20" y="64" width="72" height="62" rx="6" fill="#cfe3f5" stroke="#3aa655" stroke-width="5"/><circle cx="56.0" cy="90.03999999999999" r="11.16" fill="#f0c8a0" stroke="#222" stroke-width="2" opacity="1"/><path d="M37.028 124 q18.972 -26.784 37.944 0" fill="#7fb3e6" stroke="#222" stroke-width="2" opacity="1"/><rect x="113" y="64" width="72" height="62" rx="6" fill="#cfe3f5" stroke="#f2c230" stroke-width="5"/><circle cx="149.0" cy="90.03999999999999" r="11.16" fill="#f0c8a0" stroke="#222" stroke-width="2" opacity="0.7"/><path d="M130.028 124 q18.972 -26.784 37.944 0" fill="#7fb3e6" stroke="#222" stroke-width="2" opacity="0.7"/><rect x="206" y="64" width="72" height="62" rx="6" fill="#cfe3f5" stroke="#e5484d" stroke-width="5"/><circle cx="242.0" cy="90.03999999999999" r="11.16" fill="#f0c8a0" stroke="#222" stroke-width="2" opacity="0.35"/><path d="M223.028 124 q18.972 -26.784 37.944 0" fill="#7fb3e6" stroke="#222" stroke-width="2" opacity="0.35"/></svg></div></div><div class="step wide"><div class="title"><span class="num">3</span> Make it look right</div><div class="pic"><svg viewBox="0 0 640 118" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="150" height="100" rx="6" fill="#f5d6a8" stroke="#222" stroke-width="2.5"/><circle cx="83.0" cy="50.0" r="18.0" fill="#f0c8a0" stroke="#222" stroke-width="2" opacity="1.0"/><path d="M52.400000000000006 106 q30.599999999999998 -43.199999999999996 61.199999999999996 0" fill="#7fb3e6" stroke="#222" stroke-width="2" opacity="1.0"/><path d="M8 80 q40 -30 80 -10 t70 -5 v43 h-150 z" fill="#9cd08a" opacity=".8"/><text x="178" y="34" font-size="14" font-weight="700" text-anchor="start" fill="#222" data-w="88.2">Exposure</text><line x1="272.5" y1="29" x2="388" y2="29" stroke="#222" stroke-width="3" stroke-linecap="round"/><circle cx="344.11" cy="29" r="8" fill="#f5a623" stroke="#222" stroke-width="2.5"/><text x="178" y="76" font-size="14" font-weight="700" text-anchor="start" fill="#222" data-w="88.2">Contrast</text><line x1="272.5" y1="71" x2="388" y2="71" stroke="#222" stroke-width="3" stroke-linecap="round"/><circle cx="336.02500000000003" cy="71" r="8" fill="#f5a623" stroke="#222" stroke-width="2.5"/><text x="408" y="34" font-size="14" font-weight="700" text-anchor="start" fill="#222" data-w="88.2">Highlights</text><line x1="502.5" y1="29" x2="618" y2="29" stroke="#222" stroke-width="3" stroke-linecap="round"/><circle cx="537.15" cy="29" r="8" fill="#f5a623" stroke="#222" stroke-width="2.5"/><text x="408" y="76" font-size="14" font-weight="700" text-anchor="start" fill="#222" data-w="88.2">Shadows</text><line x1="502.5" y1="71" x2="618" y2="71" stroke="#222" stroke-width="3" stroke-linecap="round"/><circle cx="583.35" cy="71" r="8" fill="#f5a623" stroke="#222" stroke-width="2.5"/><rect x="178" y="88" width="70" height="28" rx="9" fill="#f5a623" stroke="#222" stroke-width="2.5"/><text x="213.0" y="107.04" font-size="14" font-weight="800" text-anchor="middle" data-w="56">Auto</text><rect x="408" y="88" width="226" height="28" rx="9" fill="#fff" stroke="#222" stroke-width="2.5"/><text x="521.0" y="106.68" font-size="13" font-weight="800" text-anchor="middle" data-w="212">💡 Explain each slider</text></svg></div><div class="text">Move the sliders. <b>Auto</b> is a good start, <b>Explain each slider</b> tells you what each one does. Double-click a number to set it back to 0.</div></div><div class="step"><div class="title"><span class="num">4</span> Brush and crop</div><div class="text"><b>Brush</b> lightens or darkens just one part — or softens a far background. <b>Crop</b> straightens and frames.</div><div class="pic"><svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="292" height="142" rx="12" fill="#f4f4f4" stroke="#222" stroke-width="2.5"/><rect x="20" y="18" width="170" height="112" rx="6" fill="#cfe3f5" stroke="#222" stroke-width="2.5"/><circle cx="105.0" cy="65.03999999999999" r="20.16" fill="#f0c8a0" stroke="#222" stroke-width="2" opacity="1.0"/><path d="M70.72800000000001 128 q34.272 -48.384 68.544 0" fill="#7fb3e6" stroke="#222" stroke-width="2" opacity="1.0"/><path d="M40 40 q40 -20 80 0" stroke="#fff3a0" stroke-width="16" stroke-linecap="round" fill="none" opacity=".85"/><circle cx="128" cy="40" r="11" fill="none" stroke="#222" stroke-width="2.5" stroke-dasharray="4 3"/><g stroke="#222" stroke-width="4" fill="none"><path d="M26 18 h-8 v12"/><path d="M184 18 h8 v12"/><path d="M26 130 h-8 v-12"/><path d="M184 130 h8 v-12"/></g><rect x="204" y="26" width="84" height="32" rx="9" fill="#fff" stroke="#222" stroke-width="2.5"/><text x="246.0" y="47.04" font-size="14" font-weight="800" text-anchor="middle" data-w="70">🖌 Brush</text><rect x="204" y="74" width="84" height="32" rx="9" fill="#fff" stroke="#222" stroke-width="2.5"/><text x="246.0" y="95.04" font-size="14" font-weight="800" text-anchor="middle" data-w="70">✂ Crop</text></svg></div></div><div class="step"><div class="title"><span class="num">5</span> Save and share</div><div class="text"><p>⭐ <b>Rate:</b> give stars.</p><p>📋 <b>Copy Edits</b> → <b>Paste Edits</b> on many photos.</p><p>💾 <b>Export...</b> makes JPEGs. Your RAW stays as it was.</p><p><b>🗄  Add this folder to my archive</b> — find it in LocalArchive.</p></div></div></div>
+  <div class="good"><div><b>🔒 Safe</b>Your originals are never changed.</div><div><b>📴 Private</b>Nothing is uploaded. Works without internet.</div><div><b>🌍 7 languages</b>Choose yours in the app.</div><div><b>📖 Again</b>Press 📖 in the app for this page.</div></div>
+  <footer><span>LocalRAW · ImageStream Local Suite · free</span><span>the-artmedium.github.io/ImageStream</span></footer>
+</div>
+<script>
+function fit(){
+  document.querySelectorAll('svg text[data-w]').forEach(t => {
+    const w = +t.dataset.w; let fs = parseFloat(t.getAttribute('font-size'));
+    while (t.getComputedTextLength() > w && fs > 7) { fs -= 0.5; t.setAttribute('font-size', fs); }
+  });
+  const s = document.querySelector('.sheet'); let tx = 14.5;
+  while (s.scrollHeight > s.clientHeight + 1 && tx > 10) { tx -= 0.25; document.documentElement.style.setProperty('--tx', tx + 'px'); }
+  window.__fit = {tx: tx, over: s.scrollHeight - s.clientHeight};
+}
+if (document.fonts) document.fonts.ready.then(fit); else window.addEventListener('load', fit);
+</script>
+</body></html>

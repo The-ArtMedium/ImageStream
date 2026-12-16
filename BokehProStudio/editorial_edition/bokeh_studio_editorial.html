@@ -406,6 +406,14 @@ input[type=range]::-webkit-slider-thumb {
   <div class="top-spacer"></div>
   <a href="../Creative_edition/bokeh_studio_creative.html" style="color:#999; font-size:0.85rem; text-decoration:none; margin-right:16px; border:1px solid #2a2a2a; padding:6px 12px; border-radius:8px; white-space:nowrap;">🎨 Creative Edition →</a>
   <button class="tb-open" id="btnOpen">📁 Open</button>
+  <a class="tb-open" id="howToLink" target="_blank" rel="noopener" style="text-decoration:none;background:transparent;color:#f5a623;border:1.5px solid #f5a623"
+     href="https://the-artmedium.github.io/ImageStream/manuals/BokehProStudio-how-to-use-EN.html"
+     title="A picture guide on one page, ready to print">📖 How to use</a>
+  <script>(function () {   // the guide in the browser's language, when there is one
+    var c = (navigator.language || "en").slice(0, 2).toLowerCase();
+    if (["es", "fr", "pt", "ar", "zh", "hi"].indexOf(c) >= 0)
+      document.getElementById("howToLink").href = "https://the-artmedium.github.io/ImageStream/manuals/BokehProStudio-how-to-use-" + c.toUpperCase() + ".html";
+  })();</script>
 </div>
 
 <!-- LEFT: depth tones quick-select -->

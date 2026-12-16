@@ -24,6 +24,7 @@ no time and no connection to waste.
 - **You have the last word** — keys G / Y / R or right-click move a photo to another group
 - **Stars** (keys 1–5), filters, and the best frame of each burst
 - **Works with FocusCheck** — groups, your own group choices and stars are kept in the suite's shared memory on your computer (Documents/LocalSuite); a folder sorted in FocusCheck opens in LocalRAW already sorted
+- **Add this folder to my archive** — camera settings, keywords, colours, focus groups and the history of every photo (stars, edits, exports) go into your archive; [LocalArchive](https://the-artmedium.github.io/ImageStream/LocalArchive/localarchive.html) searches it and exports it to Excel
 - **White balance** — Pick Neutral and Auto Neutral; **Auto Tone**; tone and detail controls
 - **Noise reduction** measured per photo, for high ISO
 - **Brush: Lighten / Darken / Soften** — paint to dodge and burn just one place, or soften a distant background (no halo around the subject, the grain stays); soft strokes, undo and erase. For true depth of field: [BokehProStudio](https://the-artmedium.github.io/ImageStream/BokehProStudio/bokeh.html)

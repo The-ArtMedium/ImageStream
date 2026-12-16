@@ -37,6 +37,9 @@ jobs:
       - name: Build the program
         working-directory: _src/LocalRAW
         run: pyinstaller LocalRAW.spec --clean --noconfirm
+      - name: Check the how-to guides are inside
+        working-directory: _src/LocalRAW
+        run: if (!(Test-Path dist/LocalRAW/_internal/resources/manuals/LocalRAW-how-to-use-EN.html)) { Write-Error "The how-to guides are missing"; exit 1 }
       - name: Install Inno Setup
         run: choco install innosetup -y --no-progress
       - name: Build the installer
@@ -51,6 +54,7 @@ jobs:
           name: LocalRAW-Windows-Setup
           path: _src/LocalRAW/dist/installer/LocalRAW-Setup-Windows.exe
       - name: Put the Setup .exe on the Releases page (direct download)
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')   # test builds on other branches publish nothing
         uses: softprops/action-gh-release@v2
         with:
           tag_name: localraw-latest
@@ -101,6 +105,9 @@ jobs:
       - name: Build the app
         working-directory: _src/LocalRAW
         run: pyinstaller LocalRAW.spec --clean --noconfirm
+      - name: Check the how-to guides are inside
+        working-directory: _src/LocalRAW
+        run: ls dist/LocalRAW.app/Contents/Resources/resources/manuals/LocalRAW-how-to-use-EN.html || ls dist/LocalRAW.app/Contents/Frameworks/resources/manuals/LocalRAW-how-to-use-EN.html
       - name: Older Macs (Intel) - check every part of the app runs on macOS 12
         if: matrix.runner == 'macos-15-intel'
         working-directory: _src/LocalRAW
@@ -188,6 +195,7 @@ jobs:
           name: LocalRAW-Mac-dmg-${{ matrix.runner }}
           path: _src/LocalRAW/${{ matrix.dmg }}
       - name: Put the .dmg on the Releases page (direct download)
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')   # test builds on other branches publish nothing
         uses: softprops/action-gh-release@v2
         with:
           tag_name: localraw-latest

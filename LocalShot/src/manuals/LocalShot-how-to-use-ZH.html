@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LocalShot — 使用方法</title><style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { --tx: 14.5px; }
+body { font-family: "Nunito", "Segoe UI", "Helvetica Neue", Arial, "Noto Sans Arabic", "Noto Sans Devanagari", "Noto Sans CJK SC",
+       "Microsoft YaHei", "PingFang SC", "Nirmala UI", sans-serif; color: #1d1d1f; background: #e9e9ec; }
+.sheet { width: 210mm; height: 297mm; padding: 12mm 13mm 10mm; display: flex; flex-direction: column; overflow: hidden;
+         background: #fff; margin: 0 auto; }
+header { display: flex; align-items: center; gap: 14px; margin-bottom: 6mm; }
+header .icon { width: 62px; height: 62px; flex: none; }
+header h1 { font-size: 34px; letter-spacing: -0.5px; direction: ltr; unicode-bidi: isolate; }
+header h1 span { color: #e0901a; }
+header p { font-size: 16px; color: #555; margin-top: 2px; }
+.steps { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto 1fr; gap: 5mm; flex: 1; min-height: 0; }
+.step { border: 2.5px solid #222; border-radius: 16px; padding: 4mm 4.5mm; display: flex; flex-direction: column; min-height: 0; }
+.step.wide { grid-column: 1 / span 2; }
+.num { display: inline-flex; width: 36px; height: 36px; border-radius: 50%; background: #f5a623; color: #1d1d1f;
+       font-weight: 800; font-size: 21px; align-items: center; justify-content: center; border: 2.5px solid #222; flex: none; }
+.title { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; margin-bottom: 2mm; }
+.text { font-size: var(--tx); line-height: 1.45; color: #333; }
+.text p + p { margin-top: 1mm; }
+.pic { flex: 1; margin-top: 2mm; min-height: 20mm; position: relative; }
+.pic svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wide .pic { flex: none; height: 31mm; }
+svg { direction: ltr; }
+svg text { font-family: inherit; }
+.good { margin-top: 5mm; border-radius: 14px; background: #fff6e5; border: 2px dashed #e0901a; padding: 3.5mm 5mm;
+        display: flex; gap: 6mm; font-size: 13.5px; justify-content: space-between; }
+.good > div { flex: 1; }
+.good b { display: block; font-size: 15px; }
+footer { margin-top: 4mm; font-size: 11.5px; color: #777; display: flex; justify-content: space-between; }
+.key { display: inline-block; min-width: 24px; padding: 0 6px; border: 2px solid #222; border-radius: 6px; text-align: center;
+       font-weight: 800; background: #f4f4f4; direction: ltr; unicode-bidi: isolate; }
+.printbtn { position: fixed; top: 14px; right: 14px; font: 700 16px sans-serif; padding: 10px 18px; border-radius: 10px;
+            border: 2.5px solid #222; background: #f5a623; cursor: pointer; }
+[dir=rtl] .printbtn { right: auto; left: 14px; }
+@media print { body { background: #fff; } .printbtn { display: none; } .sheet { margin: 0; } }
+.shot .printbtn { display: none; }
+</style></head>
+<body>
+<button class="printbtn" onclick="window.print()">🖨 打印</button>
+<div class="sheet">
+  <header><svg class="icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="60" height="60" rx="14" fill="#1d1d1f"/>
+<rect x="11" y="20" width="42" height="30" rx="6" fill="none" stroke="#f5a623" stroke-width="4"/>
+<path d="M24 20 l4 -6 h8 l4 6" fill="none" stroke="#f5a623" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="32" cy="35" r="8" fill="none" stroke="#fff" stroke-width="3.5"/></svg>
+    <div><h1>Local<span>Shot</span></h1><p>整理、修正并保存照片——第一天就能上手。</p></div>
+  </header>
+  <div class="steps"><div class="step"><div class="title"><span class="num">1</span> 打开照片</div><div class="text"><b>打开文件夹</b> 在左边的胶片条里显示整次拍摄。<b>打开图像</b> 打开单张照片。</div><div class="pic"><svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="292" height="142" rx="12" fill="#f4f4f4" stroke="#222" stroke-width="2.5"/><rect x="96" y="16" width="188" height="38" rx="9" fill="#fff" stroke="#222" stroke-width="2.5"/><text x="190.0" y="40.76" font-size="16" font-weight="800" text-anchor="middle" data-w="174">📁 打开文件夹</text><rect x="16" y="16" width="66" height="118" rx="6" fill="#fff" stroke="#222" stroke-width="2.5"/><rect x="24" y="24" width="50" height="21" rx="3" fill="#cfe3f5" stroke="#222" stroke-width="1.5"/><rect x="24" y="51" width="50" height="21" rx="3" fill="#f5d6a8" stroke="#222" stroke-width="1.5"/><rect x="24" y="78" width="50" height="21" rx="3" fill="#cde8c5" stroke="#222" stroke-width="1.5"/><rect x="24" y="105" width="50" height="21" rx="3" fill="#e7d1f0" stroke="#222" stroke-width="1.5"/><rect x="100" y="66" width="184" height="68" rx="6" fill="#cfe3f5" stroke="#222" stroke-width="2.5"/><circle cx="192.0" cy="94.56" r="12.24" fill="#f0c8a0" stroke="#222" stroke-width="2" opacity="1.0"/><path d="M171.192 132 q20.808 -29.375999999999998 41.616 0" fill="#7fb3e6" stroke="#222" stroke-width="2" opacity="1.0"/></svg></div></div><div class="step"><div class="title"><span class="num">2</span> 检查对焦</div><div class="text"><b>检查对焦</b>：<b>绿</b>清晰，<b>黄</b>可修复，<b>红</b>淘汰。<b>恢复清晰度</b> 能帮黄色的那张。</div><div class="pic"><svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="292" height="142" rx="12" fill="#f4f4f4" stroke="#222" stroke-width="2.5"/><rect x="16" y="14" width="124" height="34" rx="9" fill="#f5a623" stroke="#222" stroke-width="2.5"/><text x="78.0" y="36.04" font-size="14" font-weight="800" text-anchor="middle" data-w="110">🔍 检查对焦</text><rect x="146" y="14" width="138" height="34" rx="9" fill="#fff" stroke="#222" stroke-width="2.5"/><text x="215.0" y="35.32" font-size="12" font-weight="800" text-anchor="middle" data-w="124">恢复清晰度</text><rect x="20" y="64" width="72" height="62" rx="6" fill="#cfe3f5" stroke="#3aa655" stroke-width="5"/><circle cx="56.0" cy="90.03999999999999" r="11.16" fill="#f0c8a0" stroke="#222" stroke-width="2" opacity="1"/><path d="M37.028 124 q18.972 -26.784 37.944 0" fill="#7fb3e6" stroke="#222" stroke-width="2" opacity="1"/><rect x="113" y="64" width="72" height="62" rx="6" fill="#cfe3f5" stroke="#f2c230" stroke-width="5"/><circle cx="149.0" cy="90.03999999999999" r="11.16" fill="#f0c8a0" stroke="#222" stroke-width="2" opacity="0.7"/><path d="M130.028 124 q18.972 -26.784 37.944 0" fill="#7fb3e6" stroke="#222" stroke-width="2" opacity="0.7"/><rect x="206" y="64" width="72" height="62" rx="6" fill="#cfe3f5" stroke="#e5484d" stroke-width="5"/><circle cx="242.0" cy="90.03999999999999" r="11.16" fill="#f0c8a0" stroke="#222" stroke-width="2" opacity="0.35"/><path d="M223.028 124 q18.972 -26.784 37.944 0" fill="#7fb3e6" stroke="#222" stroke-width="2" opacity="0.35"/></svg></div></div><div class="step wide"><div class="title"><span class="num">3</span> 调整</div><div class="pic"><svg viewBox="0 0 640 118" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="150" height="100" rx="6" fill="#f5d6a8" stroke="#222" stroke-width="2.5"/><circle cx="83.0" cy="50.0" r="18.0" fill="#f0c8a0" stroke="#222" stroke-width="2" opacity="1.0"/><path d="M52.400000000000006 106 q30.599999999999998 -43.199999999999996 61.199999999999996 0" fill="#7fb3e6" stroke="#222" stroke-width="2" opacity="1.0"/><text x="178" y="32" font-size="14" font-weight="700" text-anchor="start" fill="#222" data-w="88.2">曝光</text><line x1="272.5" y1="27" x2="388" y2="27" stroke="#222" stroke-width="3" stroke-linecap="round"/><circle cx="336.02500000000003" cy="27" r="8" fill="#f5a623" stroke="#222" stroke-width="2.5"/><text x="178" y="72" font-size="14" font-weight="700" text-anchor="start" fill="#222" data-w="88.2">对比度</text><line x1="272.5" y1="67" x2="388" y2="67" stroke="#222" stroke-width="3" stroke-linecap="round"/><circle cx="341.8" cy="67" r="8" fill="#f5a623" stroke="#222" stroke-width="2.5"/><text x="408" y="32" font-size="14" font-weight="700" text-anchor="start" fill="#222" data-w="88.2">高光</text><line x1="502.5" y1="27" x2="618" y2="27" stroke="#222" stroke-width="3" stroke-linecap="round"/><circle cx="537.15" cy="27" r="8" fill="#f5a623" stroke="#222" stroke-width="2.5"/><text x="408" y="72" font-size="14" font-weight="700" text-anchor="start" fill="#222" data-w="88.2">阴影</text><line x1="502.5" y1="67" x2="618" y2="67" stroke="#222" stroke-width="3" stroke-linecap="round"/><circle cx="583.35" cy="67" r="8" fill="#f5a623" stroke="#222" stroke-width="2.5"/><rect x="178" y="82" width="70" height="30" rx="9" fill="#f5a623" stroke="#222" stroke-width="2.5"/><text x="213.0" y="102.04" font-size="14" font-weight="800" text-anchor="middle" data-w="56">自动</text><rect x="256" y="82" width="138" height="30" rx="9" fill="#fff" stroke="#222" stroke-width="2.5"/><text x="325.0" y="101.32" font-size="12" font-weight="800" text-anchor="middle" data-w="124">💧 灰点吸管</text><rect x="402" y="82" width="104" height="30" rx="9" fill="#fff" stroke="#222" stroke-width="2.5"/><text x="454.0" y="101.32" font-size="12" font-weight="800" text-anchor="middle" data-w="90">高级</text><rect x="514" y="82" width="120" height="30" rx="9" fill="#fff" stroke="#222" stroke-width="2.5"/><text x="574.0" y="101.32" font-size="12" font-weight="800" text-anchor="middle" data-w="106">修改前 | 修改后</text></svg></div><div class="text">滑块在右边。<b>自动</b> 帮你调好影调。<b>灰点吸管</b>：点一下白色或灰色的东西，偏色就没了。<b>修改前 | 修改后</b> 对比前后。</div></div><div class="step"><div class="title"><span class="num">4</span> 裁剪和旋转</div><div class="text"><b>裁剪</b>：拖动角或边，在框内拖动可移动，然后按 <b>应用</b>。旋转和翻转在同一个地方。</div><div class="pic"><svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="292" height="142" rx="12" fill="#f4f4f4" stroke="#222" stroke-width="2.5"/><rect x="20" y="18" width="170" height="112" rx="6" fill="#cfe3f5" stroke="#222" stroke-width="2.5"/><circle cx="105.0" cy="65.03999999999999" r="20.16" fill="#f0c8a0" stroke="#222" stroke-width="2" opacity="1.0"/><path d="M70.72800000000001 128 q34.272 -48.384 68.544 0" fill="#7fb3e6" stroke="#222" stroke-width="2" opacity="1.0"/><rect x="50" y="34" width="110" height="80" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 4"/><rect x="44" y="28" width="12" height="12" fill="#f5a623" stroke="#222" stroke-width="2"/><rect x="154" y="28" width="12" height="12" fill="#f5a623" stroke="#222" stroke-width="2"/><rect x="44" y="108" width="12" height="12" fill="#f5a623" stroke="#222" stroke-width="2"/><rect x="154" y="108" width="12" height="12" fill="#f5a623" stroke="#222" stroke-width="2"/><rect x="204" y="26" width="84" height="32" rx="9" fill="#fff" stroke="#222" stroke-width="2.5"/><text x="246.0" y="46.68" font-size="13" font-weight="800" text-anchor="middle" data-w="70">✂ 裁剪</text><rect x="204" y="74" width="84" height="32" rx="9" fill="#f5a623" stroke="#222" stroke-width="2.5"/><text x="246.0" y="94.68" font-size="13" font-weight="800" text-anchor="middle" data-w="70">应用</text></svg></div></div><div class="step"><div class="title"><span class="num">5</span> 保存</div><div class="text"><p>💾 <b>保存</b> 写出一个新文件，JPEG 或 PNG。原图保持原样。</p><p>← → 下一张。</p><p>🗑 <b>淘汰的全部移到废纸篓</b> 清掉红色的——还能恢复。</p></div></div></div>
+  <div class="good"><div><b>🔒 安全</b>原始文件永远不会被改动。</div><div><b>📴 私密</b>什么都不上传，不联网也能用。</div><div><b>🌍 7 种语言</b>在应用里选择你的语言。</div><div><b>❓ 帮助</b>在应用里按 ?。</div></div>
+  <footer><span>LocalShot · ImageStream Local Suite · 免费</span><span>the-artmedium.github.io/ImageStream</span></footer>
+</div>
+<script>
+function fit(){
+  document.querySelectorAll('svg text[data-w]').forEach(t => {
+    const w = +t.dataset.w; let fs = parseFloat(t.getAttribute('font-size'));
+    while (t.getComputedTextLength() > w && fs > 7) { fs -= 0.5; t.setAttribute('font-size', fs); }
+  });
+  const s = document.querySelector('.sheet'); let tx = 14.5;
+  while (s.scrollHeight > s.clientHeight + 1 && tx > 10) { tx -= 0.25; document.documentElement.style.setProperty('--tx', tx + 'px'); }
+  window.__fit = {tx: tx, over: s.scrollHeight - s.clientHeight};
+}
+if (document.fonts) document.fonts.ready.then(fit); else window.addEventListener('load', fit);
+</script>
+</body></html>
