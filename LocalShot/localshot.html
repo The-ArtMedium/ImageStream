@@ -299,6 +299,8 @@
     max-width: 600px;
     margin: 0 auto;
   }
+  .install-note { font-size: 0.85rem; color: var(--text2); line-height: 1.55; margin-top: 18px; text-align: left; }
+  .install-note strong { color: var(--text); }
 </style>
 </head>
 <body>
@@ -306,7 +308,7 @@
 <!-- HERO -->
 <section class="hero">
   <img class="hero-banner"
-       src="https://raw.githubusercontent.com/The-ArtMedium/ImageStream/main/banners/LocalShot.png"
+       src="https://raw.githubusercontent.com/The-ArtMedium/ImageStream/main/banners/file_0000000014c0722fbb97b36eaf9e700b.png"
        alt="LocalShot">
   <div class="hero-content">
     <h1>Local<span>Shot</span></h1>
@@ -315,7 +317,7 @@
       <span class="badge gold">Free Forever</span>
       <span class="badge">100% Offline</span>
       <span class="badge">JPG · PNG · WebP · RAW</span>
-      <span class="badge">Windows · Mac · Linux</span>
+      <span class="badge">Windows · Mac</span>
       <span class="badge">7 Languages</span>
     </div>
   </div>
@@ -324,22 +326,26 @@
 <!-- DOWNLOADS -->
 <section class="downloads">
   <p class="section-title">Download</p>
-  <div class="download-grid" style="max-width:340px; margin:0 auto;">
+  <div class="download-grid">
 
     <div class="download-card">
-      <span class="platform-icon">🐍</span>
-      <div class="platform-name">Source (all platforms)</div>
-      <div class="platform-info">Requires Python 3.8+ · Windows, Mac, Linux</div>
-      <a class="download-btn"
-         href="https://raw.githubusercontent.com/The-ArtMedium/ImageStream/main/LocalShot/LocalShot-Source.zip">
-        ↓ Download
-      </a>
+      <span class="platform-icon">🍎</span>
+      <div class="platform-name">Mac</div>
+      <div class="platform-info">Apple chip (M1 or newer) · signed and checked by Apple</div>
+      <a class="download-btn" href="https://github.com/The-ArtMedium/ImageStream/releases/download/localshot-latest/LocalShot-macOS.dmg">↓ Download for Mac</a>
+      <p class="install-note" style="margin-top:12px">Older Mac with an Intel chip (macOS 12 or newer):<br><a href="https://github.com/The-ArtMedium/ImageStream/releases/download/localshot-latest/LocalShot-macOS-Intel.dmg">↓ Download for Intel Mac</a></p>
+      <p class="install-note">Open the .dmg and drag <strong>LocalShot</strong> to Applications. It opens like any app.</p>
+    </div>
+
+    <div class="download-card">
+      <span class="platform-icon">🪟</span>
+      <div class="platform-name">Windows</div>
+      <div class="platform-info">Windows 10 / 11 · 64-bit</div>
+      <a class="download-btn" href="https://github.com/The-ArtMedium/ImageStream/releases/download/localshot-latest/LocalShot-Setup.exe">↓ Download for Windows</a>
+      <p class="install-note">Run the Setup file. If a blue screen says <strong>Windows protected your PC</strong>, click <strong>More info</strong>, then <strong>Run anyway</strong>. Only once.</p>
     </div>
 
   </div>
-  <p style="text-align:center; color:var(--text3); font-size:0.85rem; margin-top:18px; max-width:480px; margin-left:auto; margin-right:auto;">
-    Unzip, then run <code>install.sh</code> (Mac/Linux) or <code>install.bat</code> (Windows) once, then <code>run.sh</code> / <code>run.bat</code> to launch. Standalone one-click installers are coming — for now this runs on any machine with Python already on it.
-  </p>
 </section>
 
 <div class="divider"></div>
@@ -417,7 +423,7 @@
 <footer>
   <p>LocalShot is part of the <a href="https://the-artmedium.github.io/ImageStream/">ImageStream Local Suite</a></p>
   <p style="margin-top:8px;">Built by <a href="https://github.com/The-ArtMedium">The Art Medium</a> · Free forever · No cloud · No tracking</p>
-  <p style="margin-top:8px; font-size:0.8rem;">MIT License with Commons Clause · theartsmedium@gmail.com</p>
+  <p style="margin-top:8px; font-size:0.8rem;">Free to use · Not for redistribution or resale · All rights reserved · <a href="mailto:jeenajah@gmail.com">jeenajah@gmail.com</a></p>
 </footer>
 
 </body>
