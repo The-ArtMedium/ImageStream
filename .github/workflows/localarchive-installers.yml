@@ -4,10 +4,8 @@ on:
   push:
     branches:
       - main
-      - localarchive-1.0
     paths:
       - 'LocalArchive/releases/LocalArchive.zip'     # a new LocalArchive.zip builds the installers by itself
-      - '.github/workflows/localarchive-installers.yml'
     tags:
       - 'localarchive-v*'
   workflow_dispatch:
