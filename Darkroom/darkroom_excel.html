@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel for Photographers — Satdiva Foundation</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Source+Code+Pro:wght@400;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#1a1a14; --bg2:#232318; --bg3:#2c2c20;
+    --border:#3a3a2a; --border2:#4a4a38;
+    --text:#f5f0e3; --text2:#d4ccb8; --text3:#9a9278;
+    --green:#21a366; --green2:#1a7d4f;
+    --gold:#e8b84b; --blue:#7eb8f7; --coral:#f08060;
+  }
+
+  *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font-family:'Nunito',sans-serif; font-size:18px; line-height:1.8; overflow:hidden; }
+
+  /* ── SIDEBAR ── */
+  .sidebar { position:fixed; left:0; top:0; bottom:0; width:280px; background:var(--bg2); border-right:1px solid var(--border2); overflow-y:auto; z-index:1000; }
+  .sidebar-header { padding:30px 24px; border-bottom:1px solid var(--border2); }
+  .nav-section { padding:16px 24px 4px; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--text3); font-weight:700; }
+  .nav-item { display:block; padding:12px 24px; color:var(--text2); text-decoration:none; cursor:pointer; border-left:4px solid transparent; font-size:15px; transition:0.15s; }
+  .nav-item:hover { background:var(--bg3); color:var(--text); }
+  .nav-item.active { background:var(--bg3); color:var(--green); border-left-color:var(--green); font-weight:700; }
+
+  /* ── MAIN ── */
+  .main { margin-left:280px; height:100vh; overflow-y:auto; padding-bottom:120px; position:relative; }
+
+  /* ── LESSONS ── */
+  .lesson { display:none; padding:60px; max-width:1000px; animation:fadeIn 0.3s ease-out; }
+  .lesson.active { display:block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ── HERO inside lesson-0 ── */
+  .lesson-hero { margin-bottom:40px; padding-bottom:32px; border-bottom:2px solid var(--green); }
+  .lesson-hero h1 { font-family:Lora; font-size:clamp(32px,4.5vw,48px); margin-bottom:14px; line-height:1.2; }
+  .lesson-hero h1 em { color:var(--green); font-style:normal; }
+  .lesson-hero p { color:var(--text2); font-size:19px; max-width:600px; line-height:1.7; }
+
+  /* ── DATASET BADGE ── */
+  .dataset-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--bg3); border:1px solid var(--border2);
+    border-radius:8px; padding:7px 14px;
+    font-size:0.76em; color:var(--text3); margin-bottom:28px;
+    font-family:'Source Code Pro',monospace;
+  }
+  .dataset-badge span { color:var(--green); font-weight:600; }
+
+  /* ── EXCEL TABLE ── */
+  .excel-table { border-collapse:collapse; margin:24px 0; background:#000; border:1px solid var(--border2); font-size:15px; }
+  .excel-table th { background:var(--bg3); color:var(--green); padding:10px 16px; border:1px solid var(--border2); font-family:'Source Code Pro',monospace; font-size:13px; min-width:80px; }
+  .excel-table td { padding:10px 16px; border:1px solid var(--border2); color:var(--text2); text-align:center; }
+  .excel-table td.label { background:var(--bg3); color:var(--text3); font-family:'Source Code Pro',monospace; font-size:13px; font-weight:700; }
+  .excel-table td.formula { color:var(--green); font-family:'Source Code Pro',monospace; }
+  .excel-table td.result { color:var(--gold); font-weight:700; }
+
+  /* ── FORMULA BOX ── */
+  .formula-box { background:#000; padding:18px 22px; border-radius:8px; border:1px solid var(--green); font-family:'Source Code Pro',monospace; color:var(--text); margin:20px 0; font-size:16px; line-height:1.7; }
+  .formula-box .fn { color:var(--green); font-weight:700; }
+  .formula-box .ref { color:var(--blue); }
+  .formula-box .val { color:var(--gold); }
+  .formula-box .cmt { color:#555; font-style:italic; }
+
+  /* ── CONCEPT / TIP ── */
+  .concept { background:var(--bg3); border-left:4px solid var(--blue); padding:18px 22px; margin:22px 0; border-radius:0 8px 8px 0; color:var(--text2); font-size:0.95em; }
+  .tip     { background:var(--bg3); border-left:4px solid var(--coral); padding:18px 22px; margin:22px 0; border-radius:0 8px 8px 0; color:var(--text2); font-size:0.95em; }
+
+  h2 { font-family:Lora; font-size:30px; margin-bottom:18px; color:var(--text); }
+  h3 { font-family:Lora; font-size:20px; margin:28px 0 10px; color:var(--gold); }
+  p  { margin-bottom:14px; color:var(--text2); }
+  strong { color:var(--text); }
+
+  /* ── FOOTER NAV ── */
+  .footer-nav { position:fixed; bottom:0; right:0; left:280px; background:var(--bg2); padding:20px 60px; border-top:1px solid var(--border2); display:flex; justify-content:space-between; align-items:center; z-index:900; }
+  .btn { padding:12px 28px; border-radius:8px; cursor:pointer; font-weight:700; border:none; font-size:16px; transition:0.2s; }
+  .btn:hover { transform:translateY(-2px); opacity:0.9; }
+  .btn-next { background:var(--green); color:#fff; }
+  .btn-prev { background:var(--bg3); color:var(--text2); border:1px solid var(--border2); }
+
+  @media(max-width:900px) { .sidebar{display:none;} .main{margin-left:0;} .footer-nav{left:0; padding:14px 20px;} .lesson{padding:28px 20px;} }
+</style>
+</head>
+<body>
+
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <div style="font-family:Lora; font-size:20px;">Excel Foundation</div>
+    <div style="color:var(--green); font-size:12px; font-weight:700; margin-top:4px;">PHOTO ARCHIVE EDITION</div>
+  </div>
+  <div id="sidebar-nav">
+    <a class="nav-item active" onclick="jumpTo(0)">✦ Overview</a>
+    <div class="nav-section">The Basics</div>
+    <a class="nav-item" onclick="jumpTo(1)">1. Cells, Rows &amp; Columns</a>
+    <a class="nav-item" onclick="jumpTo(2)">2. Basic Formulas</a>
+    <a class="nav-item" onclick="jumpTo(3)">3. Formatting Data</a>
+    <a class="nav-item" onclick="jumpTo(4)">4. Sorting &amp; Filtering</a>
+    <div class="nav-section">Functions</div>
+    <a class="nav-item" onclick="jumpTo(5)">5. SUM, AVG, COUNT</a>
+    <a class="nav-item" onclick="jumpTo(6)">6. VLOOKUP</a>
+    <div class="nav-section">Analysis</div>
+    <a class="nav-item" onclick="jumpTo(7)">7. Pivot Tables</a>
+    <a class="nav-item" onclick="jumpTo(8)">8. Creating Charts</a>
+  </div>
+</nav>
+
+<div class="main" id="excel-main">
+
+  <!-- LESSON 0 -->
+  <section class="lesson active" id="lesson-0">
+    <div class="lesson-hero">
+      <h1>Master Excel for<br><em>Your Photo Archives</em></h1>
+      <p>The bridge between your physical negatives and a digital database. Simple, clear, and built for photographers.</p>
+    </div>
+    <h2>Why Excel for Photographers?</h2>
+    <p>Excel is the ultimate contact sheet for data. Before you write Python code or SQL queries, Excel lets you see your archive in a clean grid — and ask questions about it without writing a single line of code.</p>
+    <p>This course uses the same three tables as the SQL and Python courses — photographers, shoots and equipment — so everything you learn here connects directly to what you already know.</p>
+    <div class="concept"><strong>The three courses side by side:</strong> Excel is the visual way. SQL is the query language. Python is the automation engine. Same data. Three weapons. You choose.</div>
+    <div class="tip"><strong>How to use this course:</strong> Each lesson introduces one Excel concept using your archive as the example. Press Next Lesson to move forward, or jump anywhere from the sidebar.</div>
+  </section>
+
+  <!-- LESSON 1 -->
+  <section class="lesson" id="lesson-1">
+    <h2>1. Cells, Rows &amp; Columns</h2>
+    <div class="dataset-badge">📂 File: <span>photographers.csv</span></div>
+    <p>Every piece of data in Excel lives in a <strong>Cell</strong>. A cell is the intersection of a Column (letter) and a Row (number). Cell <strong>B2</strong> means column B, row 2.</p>
+    <table class="excel-table">
+      <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+      <tr><td class="label">1</td><td>id</td><td>name</td><td>credential</td><td>speciality</td><td>country</td></tr>
+      <tr><td class="label">2</td><td>1</td><td>Satdiva</td><td>USA06591</td><td>Equestrian</td><td>USA</td></tr>
+      <tr><td class="label">3</td><td>2</td><td>David</td><td>USA00234</td><td>Polo</td><td>USA</td></tr>
+      <tr><td class="label">4</td><td>3</td><td>Snoopy</td><td>USA00089</td><td>Equestrian</td><td>USA</td></tr>
+    </table>
+    <p>In this table, cell <strong>D2</strong> contains "Equestrian" and cell <strong>C3</strong> contains "USA00234". Row 1 is always the header — the column names.</p>
+    <div class="tip"><strong>Opening your CSV in Excel:</strong> File → Open → browse to photographers.csv. Excel reads it instantly and displays it exactly like this grid.</div>
+  </section>
+
+  <!-- LESSON 2 -->
+  <section class="lesson" id="lesson-2">
+    <h2>2. Basic Formulas</h2>
+    <div class="dataset-badge">📂 File: <span>shoots.csv</span></div>
+    <p>Formulas let Excel calculate for you. Every formula starts with an <strong>equals sign (=)</strong>. Without the =, Excel treats it as plain text.</p>
+    <div class="formula-box">
+<span class="cmt">-- Add two cells together</span>
+= <span class="ref">B2</span> + <span class="ref">C2</span>
+
+<span class="cmt">-- Multiply shots by a rate</span>
+= <span class="ref">E2</span> * <span class="val">0.1</span>
+
+<span class="cmt">-- Subtract to find difference</span>
+= <span class="ref">E2</span> - <span class="ref">F2</span>
+    </div>
+    <p>Applied to your shoots data:</p>
+    <table class="excel-table">
+      <tr><th></th><th>E</th><th>F</th><th>G</th></tr>
+      <tr><td class="label">1</td><td>shots</td><td>keepers</td><td>rejected</td></tr>
+      <tr><td class="label">2</td><td>840</td><td>92</td><td class="formula">=E2-F2</td></tr>
+      <tr><td class="label">3</td><td>1200</td><td>140</td><td class="result">748</td></tr>
+    </table>
+    <div class="concept"><strong>Key rule:</strong> When you reference a cell in a formula, Excel updates the result automatically if that cell changes. Change 840 to 900 — the rejected count updates instantly.</div>
+  </section>
+
+  <!-- LESSON 3 -->
+  <section class="lesson" id="lesson-3">
+    <h2>3. Formatting Data</h2>
+    <div class="dataset-badge">📂 File: <span>shoots.csv</span></div>
+    <p>Formatting makes your data readable at a glance. Excel lets you highlight cells, set number formats, and apply colour rules automatically.</p>
+    <h3>Conditional Formatting — the most powerful tool</h3>
+    <p>Conditional formatting changes a cell's colour based on its value. You can instantly see which shoots had low keeper rates.</p>
+    <table class="excel-table">
+      <tr><th></th><th>B</th><th>E</th><th>F</th><th>G (keeper %)</th></tr>
+      <tr><td class="label">1</td><td>event</td><td>shots</td><td>keepers</td><td>rate</td></tr>
+      <tr><td class="label">2</td><td>Wellington Polo</td><td>840</td><td>92</td><td style="color:#6bcf8a; font-weight:700;">10.9%</td></tr>
+      <tr><td class="label">3</td><td>Grand Prix</td><td>1200</td><td>140</td><td style="color:#6bcf8a; font-weight:700;">11.7%</td></tr>
+      <tr><td class="label">4</td><td>Dressage Cup</td><td>600</td><td>38</td><td style="color:#f08060; font-weight:700;">6.3%</td></tr>
+    </table>
+    <div class="formula-box">
+<span class="cmt">-- Keeper rate formula in column G</span>
+= (<span class="ref">F2</span> / <span class="ref">E2</span>) * <span class="val">100</span>
+    </div>
+    <div class="tip"><strong>How to apply it:</strong> Select column G → Home → Conditional Formatting → Color Scale. Low values turn red, high values turn green. No extra work.</div>
+  </section>
+
+  <!-- LESSON 4 -->
+  <section class="lesson" id="lesson-4">
+    <h2>4. Sorting &amp; Filtering</h2>
+    <div class="dataset-badge">📂 File: <span>shoots.csv</span></div>
+    <p>Sorting reorders your rows. Filtering hides rows you do not need right now. Together they let you navigate 750,000 records without writing any code.</p>
+    <h3>Sorting</h3>
+    <div class="formula-box">
+<span class="cmt">-- To sort by year newest first:</span>
+Select column D (year) → Data → Sort Descending (Z→A)
+
+<span class="cmt">-- To sort by most shots taken:</span>
+Select column E (shots) → Data → Sort Descending
+    </div>
+    <h3>Filtering</h3>
+    <p>Turn on filters: select row 1 → Data → Filter. A dropdown arrow appears on every column header.</p>
+    <table class="excel-table">
+      <tr><th></th><th>C (location ▼)</th><th>D (year ▼)</th><th>E (shots ▼)</th></tr>
+      <tr><td class="label">2</td><td style="color:var(--green);">Florida ✓</td><td>2022</td><td>840</td></tr>
+      <tr><td class="label">3</td><td style="color:var(--green);">Florida ✓</td><td>2023</td><td>1200</td></tr>
+      <tr><td class="label" style="opacity:0.35;">4</td><td style="opacity:0.35;">Geneva</td><td style="opacity:0.35;">2021</td><td style="opacity:0.35;">600</td></tr>
+    </table>
+    <div class="concept"><strong>This is the Excel equivalent of WHERE in SQL.</strong> Click the dropdown on location, untick everything except Florida — done. Only Florida shoots show.</div>
+  </section>
+
+  <!-- LESSON 5 -->
+  <section class="lesson" id="lesson-5">
+    <h2>5. SUM, AVG, COUNT</h2>
+    <div class="dataset-badge">📂 File: <span>shoots.csv</span></div>
+    <p>These three functions answer most real questions about your archive. They work on a range of cells — written as <strong>E2:E1000</strong> meaning all cells from E2 to E1000.</p>
+    <div class="formula-box">
+<span class="cmt">-- Total shots ever taken</span>
+= <span class="fn">SUM</span>(<span class="ref">E2:E750000</span>)
+
+<span class="cmt">-- Average shots per shoot</span>
+= <span class="fn">AVERAGE</span>(<span class="ref">E2:E750000</span>)
+
+<span class="cmt">-- How many shoots are in the file</span>
+= <span class="fn">COUNT</span>(<span class="ref">E2:E750000</span>)
+
+<span class="cmt">-- Count only Florida shoots (COUNTIF)</span>
+= <span class="fn">COUNTIF</span>(<span class="ref">C2:C750000</span>, <span class="val">"Florida"</span>)
+
+<span class="cmt">-- Total shots only for Florida (SUMIF)</span>
+= <span class="fn">SUMIF</span>(<span class="ref">C2:C750000</span>, <span class="val">"Florida"</span>, <span class="ref">E2:E750000</span>)
+    </div>
+    <div class="tip"><strong>COUNTIF and SUMIF</strong> are the most useful functions in this list. They let you calculate totals for a specific location, year or photographer without filtering first.</div>
+  </section>
+
+  <!-- LESSON 6 -->
+  <section class="lesson" id="lesson-6">
+    <h2>6. VLOOKUP — Finding Data</h2>
+    <div class="dataset-badge">📂 Files: <span>shoots.csv · photographers.csv</span></div>
+    <p>VLOOKUP looks up a value in one table and pulls matching data from another. This is how you connect shoots to photographer names — the Excel equivalent of a SQL JOIN.</p>
+    <div class="formula-box">
+<span class="cmt">-- VLOOKUP structure:</span>
+= <span class="fn">VLOOKUP</span>(lookup_value, table_range, column_number, FALSE)
+
+<span class="cmt">-- In plain language:</span>
+= <span class="fn">VLOOKUP</span>(
+    <span class="ref">B2</span>,            <span class="cmt">← the photographer_id in shoots</span>
+    <span class="ref">Photographers!A:E</span>, <span class="cmt">← look in the photographers table</span>
+    <span class="val">2</span>,              <span class="cmt">← return column 2 (the name)</span>
+    <span class="val">FALSE</span>           <span class="cmt">← exact match only</span>
+  )
+    </div>
+    <table class="excel-table">
+      <tr><th></th><th>B (photographer_id)</th><th>C (event)</th><th>H (photographer name)</th></tr>
+      <tr><td class="label">2</td><td>1</td><td>Wellington Polo</td><td class="formula">=VLOOKUP(B2, Photographers!A:E, 2, FALSE)</td></tr>
+      <tr><td class="label">3</td><td>1</td><td>Grand Prix</td><td class="result">Satdiva</td></tr>
+    </table>
+    <div class="concept"><strong>Always use FALSE</strong> at the end of VLOOKUP. It means exact match. Without it, Excel will find the closest match and give you wrong data.</div>
+  </section>
+
+  <!-- LESSON 7 -->
+  <section class="lesson" id="lesson-7">
+    <h2>7. Pivot Tables</h2>
+    <div class="dataset-badge">📂 File: <span>shoots.csv</span></div>
+    <p>A Pivot Table summarises thousands of rows into a clean report in seconds — no formulas, no code. This is the most powerful tool in Excel for understanding your archive.</p>
+    <h3>How to create one</h3>
+    <div class="formula-box">
+1. Click any cell inside your shoots data
+2. Insert → PivotTable → OK
+3. Drag <span class="ref">year</span>     → Rows
+4. Drag <span class="ref">location</span> → Columns
+5. Drag <span class="ref">shots</span>    → Values (set to SUM)
+    </div>
+    <p>Excel instantly builds this:</p>
+    <table class="excel-table">
+      <tr><th>year</th><th>Florida</th><th>Geneva</th><th>Aachen</th><th>Total</th></tr>
+      <tr><td class="label">2022</td><td>840</td><td>1200</td><td>—</td><td style="color:var(--gold); font-weight:700;">2040</td></tr>
+      <tr><td class="label">2023</td><td>920</td><td>—</td><td>600</td><td style="color:var(--gold); font-weight:700;">1520</td></tr>
+      <tr><td class="label">2024</td><td>1100</td><td>880</td><td>750</td><td style="color:var(--gold); font-weight:700;">2730</td></tr>
+    </table>
+    <div class="tip"><strong>This is the Excel equivalent of GROUP BY in SQL.</strong> You get the same result — shots per year per location — in 30 seconds with no code at all.</div>
+  </section>
+
+  <!-- LESSON 8 -->
+  <section class="lesson" id="lesson-8">
+    <h2>8. Creating Charts</h2>
+    <div class="dataset-badge">📂 File: <span>shoots.csv · photographers.csv</span></div>
+    <p>Charts turn your numbers into a picture. Select any data or Pivot Table, then Insert → Chart. Excel recommends the best type automatically.</p>
+    <h3>Most useful chart types for your archive</h3>
+    <div class="formula-box">
+<span class="fn">Bar chart</span>    → shoots per year, shots per location
+<span class="fn">Line chart</span>   → how your shoot volume changed over time
+<span class="fn">Pie chart</span>    → breakdown by speciality (equestrian vs polo)
+<span class="fn">Scatter plot</span> → shots taken vs keepers (find your best events)
+    </div>
+    <h3>Quick chart from your Pivot Table</h3>
+    <div class="formula-box">
+1. Click inside your Pivot Table
+2. PivotTable Analyze → PivotChart
+3. Choose Bar → OK
+4. Your chart updates automatically when data changes
+    </div>
+    <div class="tip"><strong>You have completed the Excel Foundation.</strong> Cells → Formulas → Formatting → Sort &amp; Filter → SUM/AVG/COUNT → VLOOKUP → Pivot Tables → Charts. Your archive is now readable, searchable and visual — without writing a single line of code.</div>
+  </section>
+
+  <div class="footer-nav">
+    <button class="btn btn-prev" id="prevBtn" onclick="changeStep(-1)">← Back</button>
+    <div id="progress" style="font-weight:700; color:var(--green);">Lesson 0 of 8</div>
+    <button class="btn btn-next" id="nextBtn" onclick="changeStep(1)">Next Lesson →</button>
+  </div>
+
+</div>
+
+<script>
+  let current = 0;
+  const total = 8;
+
+  function jumpTo(index) {
+    current = index;
+
+    document.querySelectorAll('.lesson').forEach((l, i) =>
+      l.classList.toggle('active', i === index)
+    );
+    document.querySelectorAll('.nav-item').forEach((item, i) =>
+      item.classList.toggle('active', i === index)
+    );
+
+    document.getElementById('progress').innerText = 'Lesson ' + index + ' of ' + total;
+    document.getElementById('prevBtn').style.visibility = index === 0 ? 'hidden' : 'visible';
+    document.getElementById('nextBtn').innerText = index === total ? '✓ Finished' : 'Next Lesson →';
+
+    document.getElementById('excel-main').scrollTo({ top:0, behavior:'instant' });
+  }
+
+  function changeStep(dir) {
+    const next = current + dir;
+    if (next >= 0 && next <= total) jumpTo(next);
+  }
+
+  window.onload = () => jumpTo(0);
+</script>
+</body>
+</html>
