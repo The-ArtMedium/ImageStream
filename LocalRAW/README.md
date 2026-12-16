@@ -26,7 +26,7 @@ no time and no connection to waste.
 - **Works with FocusCheck** — groups, your own group choices and stars are kept in the suite's shared memory on your computer (Documents/LocalSuite); a folder sorted in FocusCheck opens in LocalRAW already sorted
 - **White balance** — Pick Neutral and Auto Neutral; **Auto Tone**; tone and detail controls
 - **Noise reduction** measured per photo, for high ISO
-- **Brush: Lighten / Darken** — paint to dodge and burn just one place, soft strokes, undo and erase
+- **Brush: Lighten / Darken / Soften** — paint to dodge and burn just one place, or soften a distant background (no halo around the subject, the grain stays); soft strokes, undo and erase. For true depth of field: [BokehProStudio](https://the-artmedium.github.io/ImageStream/BokehProStudio/bokeh.html)
 - **Explain each slider** — a short line under every slider says what it does and when to use it, in all 7 languages
 - **Crop** in common shapes and **straighten**
 - **Loupe**, focus **peaking** and 100 % zoom
