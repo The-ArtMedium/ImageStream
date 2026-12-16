@@ -1,0 +1,122 @@
+name: LocalBeat Installers
+
+# Builds the Windows installer and the Mac app (signed with the Developer ID and checked by
+# Apple) whenever LocalBeat's files change on main, or when started by hand.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'LocalBeat/src/**'
+      - 'LocalBeat/src-tauri/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install the Tauri builder
+        run: npm install -g @tauri-apps/cli@^2
+      - name: Make the icons for every size
+        working-directory: LocalBeat
+        run: tauri icon src-tauri/icons/icon.png
+      - name: Build
+        working-directory: LocalBeat
+        run: tauri build --bundles nsis
+      - name: Name the installer
+        shell: pwsh
+        run: |
+          $f = Get-ChildItem LocalBeat/src-tauri/target/release/bundle/nsis/*.exe | Select-Object -First 1
+          Copy-Item $f.FullName LocalBeat-Setup-Windows.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LocalBeat-Windows
+          path: LocalBeat-Setup-Windows.exe
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: localbeat-latest
+          name: LocalBeat (latest)
+          body: "Mac: open the .dmg and drag LocalBeat to Applications. Windows: run the Setup .exe; if Windows shows a blue screen, click More info, then Run anyway."
+          files: LocalBeat-Setup-Windows.exe
+          make_latest: false
+
+  mac:
+    # builds one app for every Mac (M1 and newer, and Intel); an Intel machine can make both halves
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin   # one app for every Mac: M1 and newer, and Intel
+      - name: Install the Tauri builder
+        run: npm install -g @tauri-apps/cli@^2
+      - name: Make the icons for every size
+        working-directory: LocalBeat
+        run: tauri icon src-tauri/icons/icon.png
+      - name: Build, sign with Developer ID and have Apple check the app
+        working-directory: LocalBeat
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.MAC_CERT_P12 }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: "Developer ID Application: Jeena Sant ji (KY3P7P58ZP)"
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: tauri build --target universal-apple-darwin --bundles app,dmg
+      - name: Sign and have Apple check the disk image too
+        env:
+          MAC_CERT_P12: ${{ secrets.MAC_CERT_P12 }}
+          MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -e
+          DMG=$(ls LocalBeat/src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg | head -1)
+          cp "$DMG" LocalBeat-macOS.dmg
+          KC="$RUNNER_TEMP/dmg.keychain-db"; KCPW="$(uuidgen)"
+          echo "$MAC_CERT_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$KCPW" "$KC"
+          security set-keychain-settings -lut 21600 "$KC"
+          security unlock-keychain -p "$KCPW" "$KC"
+          security import "$RUNNER_TEMP/cert.p12" -k "$KC" -P "$MAC_CERT_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KCPW" "$KC" > /dev/null
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          rm -f "$RUNNER_TEMP/cert.p12"
+          IDENT=$(security find-identity -v -p codesigning "$KC" | awk '/Developer ID Application/ {print $2; exit}')
+          codesign --force --timestamp --sign "$IDENT" LocalBeat-macOS.dmg
+          xcrun notarytool submit LocalBeat-macOS.dmg --apple-id "$APPLE_ID" --password "$APPLE_APP_PASSWORD" \
+            --team-id "$APPLE_TEAM_ID" --wait --output-format json > notary.json || true
+          cat notary.json
+          STATUS=$(python3 -c "import json; print(json.load(open('notary.json')).get('status',''))" || echo "")
+          if [ "$STATUS" != "Accepted" ]; then
+            SUBID=$(python3 -c "import json; print(json.load(open('notary.json')).get('id',''))" || echo "")
+            [ -n "$SUBID" ] && xcrun notarytool log "$SUBID" --apple-id "$APPLE_ID" --password "$APPLE_APP_PASSWORD" --team-id "$APPLE_TEAM_ID" || true
+            exit 1
+          fi
+          xcrun stapler staple LocalBeat-macOS.dmg
+          spctl -a -vvv -t install LocalBeat-macOS.dmg || true
+          lipo -info LocalBeat/src-tauri/target/universal-apple-darwin/release/bundle/macos/LocalBeat.app/Contents/MacOS/* || true
+          echo "Signed and notarized by Apple."
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LocalBeat-Mac
+          path: LocalBeat-macOS.dmg
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: localbeat-latest
+          name: LocalBeat (latest)
+          body: "Mac (every Mac: M1 and newer, and older Intel Macs with macOS 11 or newer): open the .dmg and drag LocalBeat to Applications. Windows: run the Setup .exe; if Windows shows a blue screen, click More info, then Run anyway."
+          files: LocalBeat-macOS.dmg
+          make_latest: false

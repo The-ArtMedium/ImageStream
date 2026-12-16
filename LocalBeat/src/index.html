@@ -1,7 +1,5 @@
-
-
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark" data-scale="medium">
+<html lang="en" dir="ltr" data-theme="dark" data-scale="medium" data-mode="simple">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -9,109 +7,54 @@
 <link rel="stylesheet" href="css/theme.css"/>
 <link rel="stylesheet" href="css/layout.css"/>
 <link rel="stylesheet" href="css/accessibility.css"/>
-<link rel="stylesheet" href="css/waveform.css"/>
-<link rel="stylesheet" href="css/input.css"/>
 </head>
 <body>
-<header class="topbar" role="banner">
-  <div class="topbar__logo">
-    <span aria-hidden="true">🎵</span>
-    <span class="app-name">LocalBeat</span>
-  </div>
+<header class="topbar">
+  <div class="topbar__logo"><img src="icon.png" alt="" width="28" height="28"/><span class="app-name">LocalBeat</span>
+    <span class="project" id="projectName"></span></div>
   <div class="topbar__controls">
-    <button id="modeToggle" class="btn btn--toggle"
-      aria-label="Switch between Simple and Full mode">
-      <span class="icon">⚙</span>
-      <span id="modeLabel" data-i18n="simpleMode">Simple Mode</span>
-    </button>
-    <select id="langSelect" class="select--lang" aria-label="Select language">
-      <option value="en">🌐 EN</option>
-      <option value="es">🌐 ES</option>
-      <option value="fr">🌐 FR</option>
-      <option value="pt">🌐 PT</option>
-      <option value="ar">🌐 AR</option>
-      <option value="zh">🌐 ZH</option>
-      <option value="hi">🌐 HI</option>
-    </select>
-    <button class="btn" aria-label="Open settings" onclick="openSettings()">
-      <span class="icon">⚙</span>
-      <span data-i18n="settings">Settings</span>
-    </button>
+    <button class="btn btn--small" onclick="newProject()" data-i18n="new">New</button>
+    <button class="btn btn--small" onclick="openProject()" data-i18n="open">Open…</button>
+    <button class="btn btn--small" onclick="saveProject()" data-i18n="save">Save</button>
+    <button class="btn btn--small" onclick="openSettings()"><span aria-hidden="true">⚙ </span><span data-i18n="settings">Settings</span></button>
+    <button class="btn btn--small" onclick="openHelp()" data-i18n-title="quickStart" title="Quick Start">?</button>
+    <button class="btn btn--small btn--accent" onclick="openLink(KOFI)" data-i18n-title="kofiTip" title="">☕ Ko-fi</button>
   </div>
 </header>
-<section class="transport" role="region" aria-label="Playback controls">
-  <button class="btn btn--transport" id="btnPlay" aria-label="Play">
-    <span class="icon">▶</span><span data-i18n="play">Play</span>
-  </button>
-  <button class="btn btn--transport" id="btnPause" aria-label="Pause">
-    <span class="icon">⏸</span><span data-i18n="pause">Pause</span>
-  </button>
-  <button class="btn btn--transport" id="btnStop" aria-label="Stop">
-    <span class="icon">⏹</span><span data-i18n="stop">Stop</span>
-  </button>
-  <div class="transport__time">
-    <span id="currentTime">00:00</span>
-    <input type="range" id="seekBar" class="seek-bar"
-      min="0" max="100" value="0" aria-label="Seek position"/>
-    <span id="totalTime">00:00</span>
-  </div>
+
+<section class="transport" aria-label="Playback">
+  <button class="btn btn--icon" id="btnStop" data-i18n-title="toStart" title="">⏮</button>
+  <button class="btn btn--icon" id="btnBack" data-i18n-title="back5" title="">−5s</button>
+  <button class="btn btn--play" id="btnPlay"></button>
+  <button class="btn btn--icon" id="btnFwd" data-i18n-title="fwd5" title="">+5s</button>
+  <span class="time"><span id="currentTime">00:00.0</span> / <span id="totalTime">00:00.0</span></span>
+  <canvas id="timeline" class="timeline" data-i18n-title="timelineTip" title=""></canvas>
 </section>
-<main class="layers" id="layersContainer"
-  role="main" aria-label="Audio layers">
-</main>
+
+<main class="layers" id="layersContainer" aria-label="Layers"></main>
+
 <div class="add-layer">
-  <button class="btn btn--add" id="btnAddLayer"
-    aria-label="Add a new audio layer">
-    <span class="icon">＋</span>
-    <span data-i18n="addLayer">Add a Layer</span>
-  </button>
+  <button class="btn" id="btnAddLayer"><span aria-hidden="true">＋ </span><span data-i18n="addLayer">Add a layer</span></button>
 </div>
-<footer class="toolbar" role="toolbar" aria-label="Main tools">
-  <button class="btn btn--tool" onclick="openImport()"
-    aria-label="Import a sound file">
-    <span class="icon">📂</span><span data-i18n="import">Import</span>
-  </button>
-  <button class="btn btn--tool" onclick="openSamples()"
-    aria-label="Open sample library">
-    <span class="icon">🥁</span><span data-i18n="samples">Samples</span>
-  </button>
-  <button class="btn btn--tool" onclick="openGenerate()"
-    aria-label="Generate a sound">
-    <span class="icon">🎹</span><span data-i18n="generate">Generate</span>
-  </button>
-  <button class="btn btn--tool" onclick="openInput()"
-    aria-label="Record audio input">
-    <span class="icon">🎙</span><span data-i18n="record">Record</span>
-  </button>
-  <button class="btn btn--tool full-mode-only" onclick="openMix()"
-    aria-label="Mix layers">
-    <span class="icon">🎛</span><span data-i18n="mix">Mix</span>
-  </button>
+
+<footer class="toolbar">
+  <button class="btn btn--tool" onclick="importFiles()"><span class="icon">📂</span><span data-i18n="import">Import</span></button>
+  <button class="btn btn--tool" onclick="openSamples()"><span class="icon">🥁</span><span data-i18n="samples">Sounds</span></button>
+  <button class="btn btn--tool" onclick="openBeatMaker()"><span class="icon">🎚</span><span data-i18n="beatMaker">Beat maker</span></button>
+  <button class="btn btn--tool" onclick="openTone()"><span class="icon">🎹</span><span data-i18n="tone">Tone</span></button>
+  <button class="btn btn--tool" onclick="openRecorder()"><span class="icon">🎙</span><span data-i18n="record">Record</span></button>
+  <button class="btn btn--tool btn--export" onclick="openExport()"><span class="icon">📤</span><span data-i18n="export">Export</span></button>
 </footer>
-<div class="actionbar">
-  <button class="btn btn--save" onclick="saveProject()"
-    aria-label="Save your project">
-    <span class="icon">💾</span><span data-i18n="save">Save Project</span>
-  </button>
-  <button class="btn btn--export" onclick="exportToLocalEdit()"
-    aria-label="Send audio to LocalEdit">
-    <span class="icon">📤</span><span data-i18n="export">Send to LocalEdit</span>
-  </button>
-</div>
-<div id="modalOverlay" class="modal-overlay hidden"
-  role="dialog" aria-modal="true">
+
+<div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
   <div id="modalContent" class="modal-content"></div>
 </div>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<div id="busy" class="busy hidden"><div class="busy__box" data-i18n="mixing">Mixing…</div></div>
+<div class="drop-hint" data-i18n="dropHere">Drop sounds here</div>
+
 <script src="js/i18n.js"></script>
-<script src="js/theme.js"></script>
-<script src="js/layers.js"></script>
-<script src="js/transport.js"></script>
-<script src="js/samples.js"></script>
-<script src="js/generate.js"></script>
-<script src="js/import.js"></script>
-<script src="js/export.js"></script>
-<script src="js/settings.js"></script>
-<script src="js/input.js"></script>
-<script src="js/app.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
 </body>
 </html>

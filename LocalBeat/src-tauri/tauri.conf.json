@@ -1,19 +1,22 @@
 {
+  "$schema": "https://schema.tauri.app/config/2",
   "productName": "LocalBeat",
-  "version": "0.1.0",
-  "identifier": "com.theartmedium.localbeat",
+  "version": "1.0.0",
+  "identifier": "org.satdiva.localbeat",
   "build": {
     "frontendDist": "../src"
   },
   "app": {
+    "withGlobalTauri": true,
     "windows": [{
+      "label": "main",
       "title": "LocalBeat",
-      "width": 900,
-      "height": 640,
-      "minWidth": 640,
-      "minHeight": 480,
+      "width": 1120,
+      "height": 820,
+      "minWidth": 720,
+      "minHeight": 560,
       "resizable": true,
-      "fullscreen": false
+      "dragDropEnabled": false
     }],
     "security": {
       "csp": null
@@ -21,11 +24,23 @@
   },
   "bundle": {
     "active": true,
+    "targets": ["app", "dmg", "nsis"],
+    "category": "Music",
+    "shortDescription": "Sound for everyone: trim, layer, make a beat, record, mix.",
+    "copyright": "© Satdiva. Free to use. All rights reserved.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
-      "icons/icon.ico",
-      "icons/icon.png"
-    ]
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "entitlements": "entitlements.plist"
+    },
+    "windows": {
+      "nsis": { "installMode": "currentUser" }
+    }
   }
 }
