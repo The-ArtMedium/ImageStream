@@ -23,6 +23,7 @@ no time and no connection to waste.
 - **Focus Check** — sorts every photo into In focus, Fixable or Rejected, judged on the faces
 - **You have the last word** — keys G / Y / R or right-click move a photo to another group
 - **Stars** (keys 1–5), filters, and the best frame of each burst
+- **Works with FocusCheck** — groups, your own group choices and stars are kept in the suite's shared memory on your computer (Documents/LocalSuite); a folder sorted in FocusCheck opens in LocalRAW already sorted
 - **White balance** — Pick Neutral and Auto Neutral; **Auto Tone**; tone and detail controls
 - **Noise reduction** measured per photo, for high ISO
 - **Brush: Lighten / Darken** — paint to dodge and burn just one place, soft strokes, undo and erase
