@@ -1,175 +1,32 @@
-![FocusCheck](https://raw.githubusercontent.com/The-ArtMedium/ImageStream/main/banners/file_00000000db6471fd80cf4807d128341a.png)
+# FocusCheck 1.0
 
-# FocusCheck
+**Keep the sharp ones. Edit anywhere.**
 
-**Scan. Score. Select. Recover. Keep the sharp. Drop the rest.**
-
-FocusCheck is a free, offline photo culling and sharpness recovery tool built for photographers who shoot volume — sports, equestrian, events. It scores every image, auto-copies the sharp ones, then opens a contact sheet of fixable and rejected images so you decide what is worth your storage — before anything is copied.
+FocusCheck looks at a whole shoot and sorts it into **In focus**, **Fixable** and **Rejected**, so you only edit the good ones — in Lightroom, Capture One, Photo Mechanic, LocalRAW or anything else. Everything happens on your computer. Nothing is uploaded. Your photos are never changed.
 
 Part of the [ImageStream Local Suite](https://the-artmedium.github.io/ImageStream/).
 
----
+## Download
+- **Mac:** [FocusCheck-macOS.dmg](https://github.com/The-ArtMedium/ImageStream/releases/download/focuscheck-latest/FocusCheck-macOS.dmg) — signed and checked by Apple. Open it, drag FocusCheck to Applications.
+- **Older Mac with an Intel chip** (macOS 12 or newer): [FocusCheck-macOS-Intel.dmg](https://github.com/The-ArtMedium/ImageStream/releases/download/focuscheck-latest/FocusCheck-macOS-Intel.dmg)
+- **Windows:** [FocusCheck-Setup-Windows.exe](https://github.com/The-ArtMedium/ImageStream/releases/download/focuscheck-latest/FocusCheck-Setup-Windows.exe) — if Windows shows a blue screen, click *More info*, then *Run anyway*.
 
-## How It Works
+## How it works
+1. **Choose folder…** (or drag a folder onto the window). RAW (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2…) and JPEG, PNG, TIFF.
+2. **Check focus.** When there are people, sharpness is measured on the faces and eyes (a small face finder that runs on the computer). Otherwise on the whole photo. The limits are set by the shoot itself, so a dark arena and a sunny beach are each judged fairly.
+3. **Correct anything:** select photos, press **G** (In focus, green), **Y** (Fixable, yellow), **R** (Rejected, red) — the same keys as LocalRAW. *Back to the measured group* gives the choice back to the measurement.
+4. **Take it to your editor:**
+   - **Color labels** — a small `.xmp` file next to each RAW: In focus = Green, Fixable = Yellow, Rejected = Red (and Lightroom's Rejected flag). Read by Lightroom Classic, Bridge, Capture One and Photo Mechanic. If the photos were already in Lightroom: *Metadata › Read Metadata from Files*.
+   - **Copy or move into folders** — one folder per group; `.xmp` files travel with the photos.
+   - **Rejected to the Trash** — they can still be taken back from the Trash.
 
-FocusCheck uses Laplacian variance — a proven computer vision technique — to measure the sharpness of every image in your folder. It then copies each image into a sorted output folder.
+What it also tells you: focus landed behind the person · slow shutter, probably movement · fast shutter, probably missed focus · ★ BEST frame of each burst.
 
-| Folder | What it means |
-|--------|--------------|
-| ✅ `sharp/` | In focus. Keepers. Ready to edit. |
-| 🔧 `fixable/` | Soft but worth recovering. |
-| 🗑️ `rejected/` | Too soft to rescue. Delete in one click. |
+## The suite's shared memory
+FocusCheck writes its groups to `Documents/LocalSuite/index.db`, the database every tool of the suite shares (with a 512 px thumbnail of each photo in `Documents/LocalSuite/thumbnails`). Open the folder again later and the groups are still there; LocalRAW sees them too, and stars given in LocalRAW go into the `.xmp` labels as the rating.
 
-Your originals are **never touched**. Everything is copied. You decide what to remove.
+## Languages
+English, Español, Français, Português, العربية, 中文, हिन्दी — follows the computer, or choose in ⚙ Settings.
 
----
-
-## Features
-
-### Contact Sheet — Select Before You Copy
-Sharp images copy automatically. Fixable and rejected images go to a **contact sheet first** — a tap-to-select grid where you decide what is worth keeping before anything touches your storage.
-
-- 6-column thumbnail grid — fixable section first, rejected below
-- Every image pre-selected by default
-- Click or tap to deselect — bad composition, wrong moment, not worth recovering
-- **Select All / Deselect All** per section
-- **Copy Selected** shows the count before you commit
-- Non-selected images are never copied — storage saved instantly
-
-### Scoring & Sorting
-- Laplacian variance scoring — fast, accurate, proven
-- **Auto-calibrated thresholds** — thresholds are set relative to your actual shoot, not a fixed global number. A dark arena shoot and a bright outdoor shoot are judged on their own terms
-- Images copied into `sharp/` `fixable/` `rejected/` automatically on scan
-- Visual list with score displayed per image
-
-### EXIF Blur Detection
-- Reads shutter speed from EXIF on every image
-- **Distinguishes motion blur from focus error** — a critical difference for recovery
-  - Shot at 1/250s or slower → flagged as **Motion Blur** — directional sharpening strategy
-  - Shot faster → flagged as **Focus Error** — radial unsharp mask strategy
-- Shutter speed and blur type shown in the info bar for every image
-- List shows blur type marker: `〜` motion · `⊙` focus
-
-### Recovery Panel
-- Recovery panel pre-loaded for every fixable and rejected image
-- **Strength slider auto-set from the score deficit** — the further below sharp threshold, the higher the starting point
-- Three recovery tiers (Gentle / Medium / Strong) driven by the Laplacian score
-- **Preview** — see the recovered result before committing
-- **Split Compare** — left half original, right half recovered, white divider, judge instantly
-- **Apply & Save to Sharp** — recovered file saved into `sharp/` folder, auto-advances to next
-- **Batch Recovery** — apply to all fixable images in one click, each using its own calibrated parameters, runs in background
-
-### Workflow
-- **Open Results Folder** button — opens `FocusCheck_Results/` directly in your file manager
-- Delete individual files or wipe the entire rejected folder in one click
-- Recovered images marked with ✓ in the list
-
-### Languages
-7 languages built in — switch from the topbar, no restart needed. Arabic switches the full interface to right-to-left automatically.
-
-🇺🇸 English · 🇪🇸 Español · 🇫🇷 Français · 🇵🇹 Português · 🇸🇦 العربية · 🇨🇳 中文 · 🇮🇳 हिन्दी
-- Auto-jumps to first fixable image after scan
-
-### Formats
-- JPG · JPEG · PNG · TIFF · BMP · WebP
-- RAW: CR2 · NEF · ARW · DNG · RAF · ORF · RW2 · CR3 *(requires rawpy)*
-
----
-
-## Install
-
-### Windows
-1. Download `FocusCheck-focuscheck-v0.1.0-Windows.zip`
-2. Unzip
-3. Double-click `FocusCheck.exe`
-
-### Mac
-1. Download `FocusCheck-focuscheck-v0.1.0-Mac.zip`
-2. Unzip
-3. Open `FocusCheck.app`
-   - If blocked: System Preferences → Security → Open Anyway
-
-### Linux
-1. Download `FocusCheck-focuscheck-v0.1.0-Linux.zip`
-2. Unzip
-3. Run in terminal:
-```bash
-chmod +x FocusCheck
-./FocusCheck
-```
-
----
-
-## Run from Source
-
-```bash
-# Core dependencies (required)
-pip install opencv-python Pillow
-
-# RAW support (optional — enables CR2, NEF, ARW, DNG, etc.)
-pip install rawpy
-
-# Run
-python focus_check.py
-```
-
-**Requirements:** Python 3.8+
-
----
-
-## Output Structure
-
-```
-YourShootFolder/
-└── FocusCheck_Results/
-    ├── sharp/
-    │   ├── IMG_001.jpg
-    │   └── IMG_005_recovered.jpg    ← recovered fixable
-    ├── fixable/
-    │   └── IMG_003.jpg
-    └── rejected/
-        └── IMG_002.jpg
-```
-
----
-
-## Understanding the Recovery
-
-FocusCheck does not just apply a generic sharpening filter. Every recovery is guided by three pieces of data:
-
-**1. The Laplacian score deficit**
-How far below the sharp threshold is this image? The larger the deficit, the stronger the recovery pass. The strength slider is pre-set from this deficit automatically.
-
-**2. The blur type (from EXIF)**
-Motion blur and focus error respond to different techniques. Motion blur benefits from directional edge enhancement. Focus error responds better to radial unsharp mask. FocusCheck reads your shutter speed and picks the right strategy.
-
-**3. Your manual strength override**
-The slider lets you push harder or softer. Use Split Compare to judge whether the recovery is helping or adding noise before you commit.
-
----
-
-## Part of the ImageStream Local Suite
-
-| Tool | What it does |
-|------|-------------|
-| [LocalBeat](../LocalBeat/) | Audio preparation |
-| [LocalShot](../LocalShot/) | Offline image editor — tone, color, crop, dehaze |
-| [LocalClip](../LocalClip/) | Video clipping |
-| [LocalEdit](../LocalEdit/) | Video editor |
-| [LocalRAW](../LocalRAW/) | RAW file processor |
-| **FocusCheck** | Sharpness scoring, culling and recovery |
-| [BokehProStudio](../BokehProStudio/) | Depth-of-field effects |
-
-All tools are free forever. All run offline. No subscriptions, no accounts, no tracking.
-
----
-
-## License
-
-Free to use for everyone, for personal and professional work.
-Not allowed without written permission: modifying it, redistributing it, or selling it — please share the official link instead: https://the-artmedium.github.io/ImageStream/
-All rights reserved. See the [LICENSE](LICENSE) file. Contact: jeenajah@gmail.com
-
----
-
-Built by [The Art Medium](https://github.com/The-ArtMedium) · jeenajah@gmail.com
+## Licence
+Free to use. You may not modify, redistribute or sell it. All rights reserved — Satdiva / ImageStream. Contact: jeenajah@gmail.com · Support: [ko-fi.com/satdiva](https://ko-fi.com/satdiva)
