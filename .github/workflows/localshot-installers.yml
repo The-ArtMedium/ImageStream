@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - localarchive-1.0     # TEMPORARY: test build of this branch
     paths:
       - 'LocalShot/src/localshot.py'     # a new localshot.py builds the installers by itself
       - 'LocalShot/src/manuals/**'

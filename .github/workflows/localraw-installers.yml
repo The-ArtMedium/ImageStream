@@ -2,10 +2,6 @@ name: LocalRAW Installers
 
 on:
   push:
-    branches:
-      - localarchive-1.0     # TEMPORARY: test build of this branch
-    paths:
-      - 'LocalRAW/releases/LocalRAW.zip'
     tags:
       - 'localraw-v*'
   workflow_dispatch:

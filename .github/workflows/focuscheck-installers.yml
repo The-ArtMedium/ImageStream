@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - localarchive-1.0     # TEMPORARY: test build of this branch
     paths:
       - 'FocusCheck/releases/FocusCheck.zip'     # a new FocusCheck.zip builds the installers by itself
     tags:

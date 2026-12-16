@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - localarchive-1.0     # TEMPORARY: test build of this branch
     paths:
       - 'LocalArchive/releases/LocalArchive.zip'     # a new LocalArchive.zip builds the installers by itself
     tags:

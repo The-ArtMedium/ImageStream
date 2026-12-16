@@ -6,7 +6,6 @@ on:
   push:
     branches:
       - main
-      - localarchive-1.0     # TEMPORARY: test build of this branch
     paths:
       - 'LocalBeat/src/**'
       - 'LocalBeat/src-tauri/**'
