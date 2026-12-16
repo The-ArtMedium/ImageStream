@@ -10,7 +10,7 @@ a = Analysis(
         ('resources/translations/*.json', 'resources/translations'),
         ('resources/models/*', 'resources/models'),          # the small offline face finder
     ],
-    hiddenimports=['rawpy', 'cv2', 'numpy', 'PIL', 'piexif'],
+    hiddenimports=['rawpy', 'cv2', 'numpy', 'PIL', 'piexif', 'exifread'],
     hookspath=[],
     runtime_hooks=[],
     excludes=[],

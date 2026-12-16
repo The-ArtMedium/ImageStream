@@ -1,5 +1,11 @@
 # FocusCheck — changes
 
+## 1.1 (December 2026)
+- "Add to my archive": puts the folder into the suite's archive (camera settings, keywords, colours, focus groups).
+  LocalArchive shows it, searches it and exports it to Excel.
+- Each photo's history records what FocusCheck did: focus checked, group chosen by hand, colour label written,
+  copied or moved to a folder.
+
 ## 1.0 (December 2026)
 A new FocusCheck, for photographers who keep their own editor.
 - The same focus engine as LocalRAW: faces and eyes decide when there are people; limits set by the shoot itself.

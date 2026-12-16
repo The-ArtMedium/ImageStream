@@ -1,0 +1,211 @@
+name: LocalArchive Installers
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'LocalArchive/releases/LocalArchive.zip'     # a new LocalArchive.zip builds the installers by itself
+    tags:
+      - 'localarchive-v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            LocalArchive/releases
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unpack the LocalArchive source
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path _src | Out-Null
+          Expand-Archive -Path LocalArchive/releases/LocalArchive.zip -DestinationPath _src
+          Copy-Item _src/LocalArchive/installer/LocalArchive.spec _src/LocalArchive/LocalArchive.spec -Force
+      - name: Install build tools
+        working-directory: _src/LocalArchive
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+      - name: Build the program
+        working-directory: _src/LocalArchive
+        run: pyinstaller LocalArchive.spec --clean --noconfirm
+      - name: Check the built program really checks photos
+        working-directory: _src/LocalArchive
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          $p = Start-Process -FilePath dist/LocalArchive/LocalArchive.exe -ArgumentList "--selftest" -Wait -PassThru -NoNewWindow
+          if ($p.ExitCode -ne 0) { Write-Error "The built LocalArchive failed its self-test"; exit 1 }
+          Write-Host "Self-test passed"
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+      - name: Build the installer
+        working-directory: _src/LocalArchive
+        shell: pwsh
+        run: |
+          $v = (Select-String -Path app/window.py -Pattern 'APP_VERSION = "([^"]+)"').Matches[0].Groups[1].Value
+          Write-Host "LocalArchive version $v"
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=$v" installer\windows.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LocalArchive-Windows-Setup
+          path: _src/LocalArchive/dist/installer/LocalArchive-Setup-Windows.exe
+      - name: Put the Setup .exe on the Releases page (direct download)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: localarchive-latest
+          name: LocalArchive (latest build)
+          files: _src/LocalArchive/dist/installer/LocalArchive-Setup-Windows.exe
+
+  mac:
+    # two Mac builds: Apple Silicon (M1 and newer) and Intel (older Macs)
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-latest
+            dmg: LocalArchive-macOS.dmg
+          - runner: macos-15-intel
+            dmg: LocalArchive-macOS-Intel.dmg
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            LocalArchive/releases
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unpack the LocalArchive source
+        run: |
+          mkdir _src
+          unzip -q LocalArchive/releases/LocalArchive.zip -d _src
+          cp _src/LocalArchive/installer/LocalArchive.spec _src/LocalArchive/LocalArchive.spec
+      - name: Install build tools
+        working-directory: _src/LocalArchive
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+      - name: Older Macs (Intel) - use library builds that run on macOS 12 and newer
+        if: matrix.runner == 'macos-15-intel'
+        working-directory: _src/LocalArchive
+        run: |
+          # the newest builds of some libraries need macOS 14 or 15 on Intel; these run on 12+
+          SP=$(python -c "import sysconfig; print(sysconfig.get_paths()['purelib'])")
+          pip uninstall -y -r requirements.txt PySide6-Essentials PySide6-Addons shiboken6 opencv-python-headless opencv-contrib-python numpy || true
+          pip install --upgrade --only-binary=:all: --platform macosx_12_0_x86_64 --python-version 3.12 \
+            --implementation cp --target "$SP" -r requirements.txt
+          pip list
+      - name: Build the app
+        working-directory: _src/LocalArchive
+        run: pyinstaller LocalArchive.spec --clean --noconfirm
+      - name: Check the built app really checks photos
+        working-directory: _src/LocalArchive
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: dist/LocalArchive.app/Contents/MacOS/LocalArchive --selftest
+      - name: Older Macs (Intel) - check every part of the app runs on macOS 12
+        if: matrix.runner == 'macos-15-intel'
+        working-directory: _src/LocalArchive
+        run: |
+          bad=0
+          while IFS= read -r -d '' f; do
+            if file -b "$f" | grep -q Mach-O; then
+              v=$(otool -l "$f" | awk '/LC_BUILD_VERSION/{b=1} b&&/minos/{print $2; exit} /LC_VERSION_MIN_MACOSX/{getline; getline; print $2; exit}')
+              if [ -n "$v" ] && [ "$(printf '%s\n12.0\n' "$v" | sort -V | tail -1)" != "12.0" ]; then echo "needs macOS $v: $f"; bad=1; fi
+            fi
+          done < <(find "dist/LocalArchive.app" -type f -print0)
+          if [ "$bad" = 1 ]; then echo "Some parts need a newer macOS than 12"; exit 1; fi
+          echo "Every part runs on macOS 12 or newer"
+      - name: Sign with Developer ID, have Apple check it, and make the disk image
+        working-directory: _src/LocalArchive
+        env:
+          MAC_CERT_P12: ${{ secrets.MAC_CERT_P12 }}
+          MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -e
+          APP="dist/LocalArchive.app"
+          DMG="${{ matrix.dmg }}"
+          if [ -z "$MAC_CERT_P12" ]; then
+            echo "No Developer ID certificate in the secrets: signing ad hoc (people will see Open Anyway)."
+            codesign --force --deep --sign - "$APP"
+          else
+            # the certificate goes into a temporary keychain that only exists during this build
+            KC="$RUNNER_TEMP/signing.keychain-db"; KCPW="$(uuidgen)"
+            echo "$MAC_CERT_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+            security create-keychain -p "$KCPW" "$KC"
+            security set-keychain-settings -lut 21600 "$KC"
+            security unlock-keychain -p "$KCPW" "$KC"
+            security import "$RUNNER_TEMP/cert.p12" -k "$KC" -P "$MAC_CERT_PASSWORD" -T /usr/bin/codesign
+            security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KCPW" "$KC" > /dev/null
+            security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+            rm -f "$RUNNER_TEMP/cert.p12"
+            IDENT=$(security find-identity -v -p codesigning "$KC" | awk '/Developer ID Application/ {print $2; exit}')
+            echo "Signing as: $(security find-identity -v -p codesigning "$KC" | grep 'Developer ID Application' | head -1)"
+            ENT="$RUNNER_TEMP/entitlements.plist"
+            cat > "$ENT" <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>com.apple.security.cs.allow-unsigned-executable-memory</key><true/>
+            <key>com.apple.security.cs.disable-library-validation</key><true/>
+          </dict></plist>
+          PLIST
+            # every program piece inside the app, deepest first, then the app itself
+            find "$APP/Contents" -type f -print0 | while IFS= read -r -d '' f; do
+              if file -b "$f" | grep -q "Mach-O"; then printf '%s\t%s\n' "$(echo "$f" | tr -cd '/' | wc -c)" "$f"; fi
+            done | sort -rn | cut -f2- | while IFS= read -r f; do
+              codesign --force --timestamp --options runtime --entitlements "$ENT" --sign "$IDENT" "$f"
+            done
+            find "$APP/Contents" -type d -name "*.framework" | sort -r | while IFS= read -r fw; do
+              codesign --force --timestamp --options runtime --sign "$IDENT" "$fw" 2>/dev/null || true
+            done
+            codesign --force --timestamp --options runtime --entitlements "$ENT" --sign "$IDENT" "$APP"
+            codesign --verify --deep --strict --verbose=2 "$APP" || true
+          fi
+          mkdir -p dist/dmg
+          cp -R "$APP" dist/dmg/
+          ln -s /Applications dist/dmg/Applications
+          hdiutil create -volname "LocalArchive" -srcfolder dist/dmg -ov -format UDZO "$DMG"
+          if [ -n "$MAC_CERT_P12" ]; then
+            codesign --force --timestamp --sign "$IDENT" "$DMG"
+            # Apple checks the app (notarization); usually a few minutes
+            xcrun notarytool submit "$DMG" --apple-id "$APPLE_ID" --password "$APPLE_APP_PASSWORD" \
+              --team-id "$APPLE_TEAM_ID" --wait --output-format json > notary.json || true
+            cat notary.json
+            STATUS=$(python3 -c "import json; print(json.load(open('notary.json')).get('status',''))" || echo "")
+            SUBID=$(python3 -c "import json; print(json.load(open('notary.json')).get('id',''))" || echo "")
+            if [ "$STATUS" != "Accepted" ]; then
+              echo "Apple did not accept it. Apple's report:"
+              [ -n "$SUBID" ] && xcrun notarytool log "$SUBID" --apple-id "$APPLE_ID" --password "$APPLE_APP_PASSWORD" --team-id "$APPLE_TEAM_ID" || true
+              exit 1
+            fi
+            xcrun stapler staple "$DMG"
+            echo "Signed and notarized by Apple."
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LocalArchive-Mac-dmg-${{ matrix.runner }}
+          path: _src/LocalArchive/${{ matrix.dmg }}
+      - name: Put the .dmg on the Releases page (direct download)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: localarchive-latest
+          name: LocalArchive (latest build)
+          body: "Mac with M1 or newer: LocalArchive-macOS.dmg. Older Mac with Intel: LocalArchive-macOS-Intel.dmg (macOS 12 or newer). Download the .dmg, open it, drag LocalArchive to Applications - it opens like any app. Windows: download the Setup .exe; if Windows shows a blue screen, click More info, then Run anyway."
+          files: _src/LocalArchive/${{ matrix.dmg }}
