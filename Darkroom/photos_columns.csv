@@ -1,0 +1,70 @@
+column,group,meaning,comes_from
+photo_id,Identity,Unique number of the photo,Archive
+shoot_id,Identity,The shoot it belongs to (shoots.csv),Archive
+photographer_id,Identity,Who took it (photographers.csv),Archive
+filename,File,File name of the original,Camera
+original_format,File,"RAW format of the original (CR2, CR3, NEF, ARW, RAF, ORF, RW2, DNG)",Camera
+width_px,File,Width in pixels after any crop,EXIF
+height_px,File,Height in pixels after any crop,EXIF
+megapixels,File,"Width x height / 1,000,000",Computed
+orientation,File,"horizontal, vertical, square or panoramic - agencies let buyers filter by it",Computed
+file_size_mb,File,Size of the RAW file in MB,File system
+date_taken,EXIF,Date and time the shutter fired,EXIF DateTimeOriginal
+time_of_day,EXIF,"morning, afternoon, golden hour, blue hour or night",Computed from the time
+camera,EXIF,Camera model,EXIF Model
+lens,EXIF,Lens used,EXIF LensModel
+focal_length_mm,EXIF,Focal length in mm,EXIF FocalLength
+aperture_f,EXIF,Aperture (f-number),EXIF FNumber
+shutter_speed,EXIF,"Shutter speed as photographers write it (1/1000, 2"")",EXIF ExposureTime
+shutter_seconds,EXIF,Shutter speed in seconds (for sorting and maths),EXIF ExposureTime
+iso,EXIF,ISO sensitivity,EXIF ISOSpeedRatings
+exposure_comp_ev,EXIF,Exposure compensation in stops,EXIF ExposureBiasValue
+flash_fired,EXIF,Yes / No,EXIF Flash
+white_balance,EXIF,White balance setting,EXIF WhiteBalance
+gps_lat,EXIF,Latitude where it was taken,EXIF GPS
+gps_lon,EXIF,Longitude where it was taken,EXIF GPS
+headline,IPTC,Short summary of the picture,IPTC Headline
+caption,IPTC,"Full description. Editorial photos use the agency dateline form: CITY, COUNTRY - Date: what happens. (Photo by ...)",IPTC Description
+keywords,IPTC,"Search words, separated by ; (agencies ask for about 7 to 50)",IPTC Keywords
+keyword_count,IPTC,How many keywords,Computed
+iptc_category,IPTC,"Subject area, from the IPTC Media Topics list",IPTC Subject / Media Topic
+event,IPTC,Name of the event or series,IPTC Extension Event
+city,IPTC,City shown,IPTC City
+country,IPTC,Country shown,IPTC Country
+country_code,IPTC,Two-letter country code,IPTC Country Code
+people_count,IPTC,How many people are in the picture,IPTC Extension (number of persons)
+model_release,IPTC,Do the people shown have a signed release? Yes / No / Not applicable,IPTC Extension Model Release Status
+property_release,IPTC,Release for a private building or artwork? Yes / No / Not applicable,IPTC Extension Property Release Status
+usage,IPTC,"Editorial (news, no releases) or Commercial (advertising - releases needed)",Agency
+creator,IPTC,Photographer,IPTC Creator
+credit_line,IPTC,How the photo must be credited when published,IPTC Credit Line
+copyright_notice,IPTC,Copyright line,IPTC Copyright Notice
+digital_source_type,IPTC,"How the picture was made: digitalCapture (camera), compositeCapture (HDR/panorama), algorithmicallyEnhanced (e.g. AI noise reduction), trainedAlgorithmicMedia (made with generative AI)",IPTC Digital Source Type
+ai_main_subject,AI,Main thing the AI recognised,Image analysis (labels)
+ai_labels,AI,"Top 5 labels with confidence 0-1, separated by ;",Image analysis (labels)
+faces_detected,AI,Faces found (not who they are),Image analysis (faces)
+joy_likelihood,AI,Is the main face smiling? VERY_UNLIKELY ... VERY_LIKELY,Image analysis (faces)
+landmark,AI,"Famous place recognised, if any",Image analysis (landmarks)
+text_in_image,AI,"Is there readable text (signs, logos)? Yes / No",Image analysis (text)
+dominant_color,AI,Colour family that covers most of the picture - what search by colour uses,Image analysis (colours)
+dominant_color_hex,AI,That colour as a hex code,Image analysis (colours)
+dominant_color_share,AI,How much of the picture it covers (0-1),Image analysis (colours)
+palette_hex,AI,"The 5 main colours, most important first",Image analysis (colours)
+color_temperature,AI,"warm, cool or neutral",Image analysis (colours)
+vividness,AI,0 = black and white / muted ... 100 = very vivid,Image analysis (colours)
+brightness,AI,0 = very dark ... 100 = very bright,Image analysis
+is_black_and_white,AI,Yes / No,Image analysis (colours)
+depth_of_field,AI,"shallow, medium or deep - how much is in focus",Image analysis / lens settings
+copy_space,AI,Empty area where text can go? Yes / No - designers search for it,Image analysis
+sharpness_score,AI,"0-100, sharpness measured on the subject",Focus check
+sharpness_verdict,AI,"sharp, fixable or rejected - the same groups as FocusCheck",Focus check
+technical_score,AI,"1-10: exposure, noise, blur",Quality model (NIMA-style)
+aesthetic_score,AI,1-10: how attractive people find it,Quality model (NIMA-style)
+star_rating,Choices,0-5 stars given by the photographer,Photographer (XMP Rating)
+color_label,Choices,"Green / Yellow / Red, from the focus groups",Photographer (XMP Label)
+picked,Choices,Chosen for delivery? Yes / No,Photographer
+submitted_to,Market,"News wire, Editorial agency, Premium stock, Microstock, Own website - empty if not submitted",Photographer
+status,Market,"accepted, rejected, pending or not submitted",Agency
+rejection_reason,Market,"Why the agency said no (Focus, Noise, Metadata, Missing model release ...)",Agency
+licences_sold,Market,How many times it was licensed,Agency report
+revenue_usd,Market,"Money earned from it, in US dollars",Agency report
