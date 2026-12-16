@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - main
+      - localarchive-1.0     # TEMPORARY: test build of this branch
     paths:
       - 'LocalBeat/src/**'
       - 'LocalBeat/src-tauri/**'
@@ -40,7 +41,8 @@ jobs:
         with:
           name: LocalBeat-Windows
           path: LocalBeat-Setup-Windows.exe
-      - uses: softprops/action-gh-release@v2
+      - if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')   # test builds on other branches publish nothing
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: localbeat-latest
           name: LocalBeat (latest)
@@ -113,7 +115,8 @@ jobs:
         with:
           name: LocalBeat-Mac
           path: LocalBeat-macOS.dmg
-      - uses: softprops/action-gh-release@v2
+      - if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')   # test builds on other branches publish nothing
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: localbeat-latest
           name: LocalBeat (latest)

@@ -4,8 +4,10 @@ on:
   push:
     branches:
       - main
+      - localarchive-1.0     # TEMPORARY: test build of this branch
     paths:
       - 'LocalShot/src/localshot.py'     # a new localshot.py builds the installers by itself
+      - 'LocalShot/src/manuals/**'
     tags:
       - 'localshot-v*'
   workflow_dispatch:
@@ -30,7 +32,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r LocalShot/requirements.txt pyinstaller
       - name: Build the program
-        run: pyinstaller --noconfirm --clean --windowed --name LocalShot --collect-submodules send2trash LocalShot/src/localshot.py
+        run: pyinstaller --noconfirm --clean --windowed --name LocalShot --collect-submodules send2trash --add-data "LocalShot/src/manuals:manuals" LocalShot/src/localshot.py
+      - name: Check the how-to guides are inside
+        run: if (!(Test-Path dist/LocalShot/_internal/manuals/LocalShot-how-to-use-EN.html)) { Write-Error "The how-to guides are missing"; exit 1 }
       - name: Install Inno Setup
         run: choco install innosetup -y --no-progress
       - name: Build the installer
@@ -40,6 +44,7 @@ jobs:
           name: LocalShot-Windows-Setup
           path: installer-out/LocalShot-Setup.exe
       - name: Put the Setup .exe on the Releases page (direct download)
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')   # test builds on other branches publish nothing
         uses: softprops/action-gh-release@v2
         with:
           tag_name: localshot-latest
@@ -80,7 +85,9 @@ jobs:
             --implementation cp --target "$SP" -r LocalShot/requirements.txt
           pip list
       - name: Build the app
-        run: pyinstaller --noconfirm --clean --windowed --name LocalShot --osx-bundle-identifier com.imagestream.localshot --collect-submodules send2trash LocalShot/src/localshot.py
+        run: pyinstaller --noconfirm --clean --windowed --name LocalShot --osx-bundle-identifier com.imagestream.localshot --collect-submodules send2trash --add-data "LocalShot/src/manuals:manuals" LocalShot/src/localshot.py
+      - name: Check the how-to guides are inside
+        run: ls dist/LocalShot.app/Contents/Resources/manuals/LocalShot-how-to-use-EN.html || ls dist/LocalShot.app/Contents/Frameworks/manuals/LocalShot-how-to-use-EN.html
       - name: Older Macs (Intel) - check every part of the app runs on macOS 12
         if: matrix.runner == 'macos-15-intel'
         run: |
@@ -166,6 +173,7 @@ jobs:
           name: LocalShot-Mac-dmg-${{ matrix.runner }}
           path: ${{ matrix.dmg }}
       - name: Put the .dmg on the Releases page (direct download)
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')   # test builds on other branches publish nothing
         uses: softprops/action-gh-release@v2
         with:
           tag_name: localshot-latest

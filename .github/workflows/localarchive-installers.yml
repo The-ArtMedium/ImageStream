@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - localarchive-1.0     # TEMPORARY: test build of this branch
     paths:
       - 'LocalArchive/releases/LocalArchive.zip'     # a new LocalArchive.zip builds the installers by itself
     tags:
@@ -62,6 +63,7 @@ jobs:
           name: LocalArchive-Windows-Setup
           path: _src/LocalArchive/dist/installer/LocalArchive-Setup-Windows.exe
       - name: Put the Setup .exe on the Releases page (direct download)
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')   # test builds on other branches publish nothing
         uses: softprops/action-gh-release@v2
         with:
           tag_name: localarchive-latest
@@ -203,6 +205,7 @@ jobs:
           name: LocalArchive-Mac-dmg-${{ matrix.runner }}
           path: _src/LocalArchive/${{ matrix.dmg }}
       - name: Put the .dmg on the Releases page (direct download)
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')   # test builds on other branches publish nothing
         uses: softprops/action-gh-release@v2
         with:
           tag_name: localarchive-latest

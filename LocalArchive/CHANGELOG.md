@@ -1,5 +1,8 @@
 # LocalArchive — changes
 
+## 1.1 (December 2026)
+- 📖 How to use: a new button opens a friendly picture guide on one page, in the app's language (7 languages). It opens in the web browser, ready to print for a class, a club or a newsroom wall. It is kept inside the app, so it works without internet.
+
 ## 1.0 (December 2026)
 - Add folders (or whole drives): every photo goes into one archive on your computer. Subfolders included. RAW and JPEG.
 - For each photo: camera settings (EXIF), what Lightroom / Photo Mechanic / Bridge already wrote (caption, keywords,

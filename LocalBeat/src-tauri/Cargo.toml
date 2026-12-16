@@ -1,6 +1,6 @@
 [package]
 name = "localbeat"
-version = "1.0.0"
+version = "1.1.0"
 description = "LocalBeat — sound for everyone. Part of the ImageStream Local Suite."
 authors = ["Satdiva"]
 license-file = "../LICENSE"

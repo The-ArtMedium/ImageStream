@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - localarchive-1.0     # TEMPORARY: test build of this branch
     paths:
       - 'LocalEdit/releases/LocalEdit.zip'     # a new LocalEdit.zip builds the installers by itself
     tags:
@@ -62,6 +63,7 @@ jobs:
           name: LocalEdit-Windows-Setup
           path: _src/LocalEdit/dist/installer/LocalEdit-Setup-Windows.exe
       - name: Put the Setup .exe on the Releases page (direct download)
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')   # test builds on other branches publish nothing
         uses: softprops/action-gh-release@v2
         with:
           tag_name: localedit-latest
@@ -203,6 +205,7 @@ jobs:
           name: LocalEdit-Mac-dmg-${{ matrix.runner }}
           path: _src/LocalEdit/${{ matrix.dmg }}
       - name: Put the .dmg on the Releases page (direct download)
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')   # test builds on other branches publish nothing
         uses: softprops/action-gh-release@v2
         with:
           tag_name: localedit-latest

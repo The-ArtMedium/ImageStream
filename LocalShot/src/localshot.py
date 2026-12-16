@@ -482,6 +482,13 @@ EXTRA = {
 }
 for _name, _texts in EXTRA.items():
     LANGUAGES[_name].update(_texts)
+HOWTO_WORDS = {     # 📖 the one-page picture guide (manuals/LocalShot-how-to-use-XX.html)
+    "English": ("📖 How to use", "EN"), "Español": ("📖 Cómo se usa", "ES"), "Français": ("📖 Mode d'emploi", "FR"),
+    "Português": ("📖 Como usar", "PT"), "العربية": ("📖 طريقة الاستخدام", "AR"), "中文": ("📖 使用方法", "ZH"),
+    "हिन्दी": ("📖 कैसे इस्तेमाल करें", "HI"),
+}
+for _name, (_label, _code) in HOWTO_WORDS.items():
+    LANGUAGES[_name].update(howto=_label, howto_code=_code)
 for _name in LANGUAGES:                       # anything missing falls back to English
     for _key, _value in LANGUAGES["English"].items():
         LANGUAGES[_name].setdefault(_key, _value)
@@ -682,7 +689,7 @@ IMG_EXTENSIONS = (".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tiff", ".tif")
 SCORE_LONG_SIDE = 1600
 MOTION_SHUTTER = Fraction(1, 250)
 MAX_ZOOM = 4.0
-APP_VERSION = "1.7"      # shown in the window title, so an old copy is easy to spot
+APP_VERSION = "1.8"      # shown in the window title, so an old copy is easy to spot
 GRIP = 14                # how close the pointer must be to grab a corner or side of the crop frame
 
 
@@ -965,6 +972,7 @@ class LocalShot:
         right = tk.Frame(bar, bg=C["bg2"])
         right.pack(side=tk.RIGHT, padx=16)
 
+        FlatButton(right, self.t["howto"], self.open_guide, C["bg3"]).pack(side=tk.LEFT, padx=(0, 6))
         FlatButton(right, "?", self.show_quickstart, C["bg3"]).pack(side=tk.LEFT, padx=(0, 6))
         FlatButton(right, "☕ Ko-fi", self.open_kofi, C["accent"], fg="#000000").pack(side=tk.LEFT, padx=(0, 12))
         auto = self.t["auto_lang"]
@@ -1275,6 +1283,19 @@ class LocalShot:
 
     def open_kofi(self):
         webbrowser.open(KOFI)
+
+    def open_guide(self):
+        """📖 The one-page picture guide in the app's language. It opens in the web browser, ready
+        to print. Kept inside the app, so it works without internet."""
+        from pathlib import Path
+        base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+        code = self.t.get("howto_code", "EN")
+        for c in (code, "EN"):
+            f = os.path.join(base, "manuals", f"LocalShot-how-to-use-{c}.html")
+            if os.path.exists(f):
+                webbrowser.open(Path(f).resolve().as_uri())
+                return
+        webbrowser.open(f"https://the-artmedium.github.io/ImageStream/manuals/LocalShot-how-to-use-{code}.html")
 
     def _show_thanks(self):
         try:

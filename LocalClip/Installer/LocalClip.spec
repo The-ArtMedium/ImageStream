@@ -5,7 +5,7 @@ a = Analysis(
     ['main.py'],
     pathex=['.'],
     binaries=[],
-    datas=[('resources/*', 'resources')],
+    datas=[('resources/*.*', 'resources'), ('resources/manuals/*', 'resources/manuals')],
     hiddenimports=['av', 'numpy', 'PySide6.QtMultimedia', 'PySide6.QtMultimediaWidgets'],
     hookspath=[],
     runtime_hooks=[],
