@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - localcollage-1.0     # TEMPORARY: test build of this branch
     paths:
       - 'LocalCollage/releases/LocalCollage.zip'     # a new LocalCollage.zip builds the installers by itself
     tags:
