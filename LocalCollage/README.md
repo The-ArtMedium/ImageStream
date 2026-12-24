@@ -14,9 +14,11 @@ Part of the [ImageStream Local Suite](https://the-artmedium.github.io/ImageStrea
 ## What it does
 - **Sizes:** square post, Story / Reel (9:16), portrait post (4:5), wide (16:9), YouTube thumbnail, A4 portrait and landscape for printing, or your own size.
 - **Collage grids:** 1 to 9 photos (side by side, stacked, one big and small ones, 4, 6 and 9 grids), with the space between photos you choose.
-- **Photos:** drop them on a frame or the page. Fill the frame or show the whole photo, zoom and move inside the frame, round corners, border, black and white, mirror.
-- **Titles:** any font on your computer, size, colour, bold, italic, soft shadow, outline, a band behind. Every alphabet works.
-- **Shapes:** boxes, bands, circles, with colour, round corners and a border.
+- **Magazine cover:** a ready editorial layout — masthead, tagline, label, headline, three photos with painted edges, footer — on a paper texture.
+- **Photos:** drop them on a frame or the page. Fill the frame or show the whole photo, zoom and move inside the frame (Alt + drag), straight, soft or **painted edges**, round corners, border, black and white, mirror.
+- **Titles:** any font on your computer, size, colour, bold, italic, ALL CAPS or small caps, letter spacing, shrink to fit the box, soft shadow, outline, a band behind. Every alphabet works.
+- **Shapes and ornaments:** bands, boxes, outlined label boxes, thin lines, circles, ornaments (✦), with colour, see-through fill, round corners and a border.
+- **Page:** any colour, with an optional paper texture.
 - **Layers:** named, grouped, shown or hidden, locked, moved up and down; a group moves as one block.
 - **Save** the collage to change later (`.lcollage`, photos included). **Export** JPEG, PNG (also with a see-through background) or a PDF for printing, at the exact size.
 - Undo and redo, snapping to the centre and edges, arrow keys to move by one pixel.
