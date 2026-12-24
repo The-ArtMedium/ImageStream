@@ -19,6 +19,8 @@ Part of the [ImageStream Local Suite](https://the-artmedium.github.io/ImageStrea
 - **Titles:** any font on your computer, size, colour, bold, italic, ALL CAPS or small caps, letter spacing, shrink to fit the box, soft shadow, outline, a band behind. Every alphabet works.
 - **Shapes and ornaments:** bands, boxes, outlined label boxes, thin lines, circles, ornaments (✦), with colour, see-through fill, round corners and a border.
 - **Page:** any colour, with an optional paper texture.
+- **Take out the background:** ✨ *Remove the background* finds the person, horse or object by itself (a small AI model inside the app, on your computer, nothing uploaded); the 🪄 *Magic eraser* takes away the colour you click (sky, a wall, a backdrop); *Rub out* and *Bring back* brushes fix it by hand; *Smooth the cut edge*. Your photo is never changed: *Bring the whole photo back* at any time.
+- **Shadow** under any photo or cut-out, so it sits on the page like a print or a sticker.
 - **Layers:** named, grouped, shown or hidden, locked, moved up and down; a group moves as one block.
 - **Save** the collage to change later (`.lcollage`, photos included). **Export** JPEG, PNG (also with a see-through background) or a PDF for printing, at the exact size.
 - Undo and redo, snapping to the centre and edges, arrow keys to move by one pixel.
@@ -28,3 +30,7 @@ English, Español, Français, Português, العربية, 中文, हिन्�
 
 ## Licence
 Free to use. You may not modify, redistribute or sell it. All rights reserved — Satdiva / ImageStream. Contact: jeenajah@gmail.com · Support: [ko-fi.com/satdiva](https://ko-fi.com/satdiva)
+
+## Thanks
+
+Background removal uses IS-Net (Xuebin Qin and others, Apache License 2.0); see `resources/cutout-model-LICENSE.txt`.
