@@ -45,6 +45,7 @@ Choose your aperture rendering:
 - **Variable Blur Quality** - Balance between speed and smoothness
 
 ### 🎨 Professional Workflow
+- **🎯 Auto depth** (Editorial) - A small AI (Depth Anything V2 Small) works out near and far from one photo. Tap what should be sharp: in front blurs a little, behind blurs more with distance, like a real lens. Brings a fast-lens look to phones and simple lenses. Runs in your browser; the first use downloads it (26 MB) once. Licence: `models/depth-finder-LICENSE.txt` (Apache 2.0).
 - **✨ Find the subject** - One click: a small AI (IS-Net) finds the person, horse or object and paints the map for you (Editorial: sharp subject, blurred background; Creative: keep the subject, replace the rest). Fix any spot with the brush. It runs in your browser; your photo is not sent anywhere. The first use downloads the finder (46 MB) once. Model licence: `models/subject-finder-LICENSE.txt` (Apache 2.0).
 - **Click-to-Focus** - Set your focal plane precisely
 - **Real-time Preview** - See changes instantly

@@ -514,6 +514,7 @@ input[type=range]::-webkit-slider-thumb {
   </div>
 
   <div class="actions-row">
+    <button class="act-btn btn-find" id="btnDepth" title="A small AI works out what is near and far, like a real lens. Then tap what should be sharp. Runs in this browser: your photo is not sent anywhere.">🎯 Auto depth</button>
     <button class="act-btn btn-find" id="btnFind" title="A small AI finds the person, horse or object. It runs in this browser: your photo is not sent anywhere.">✨ Find the subject</button>
     <button class="act-btn btn-apply"   id="btnApply">⚙️ Apply Depth of Field</button>
     <button class="act-btn btn-compare" id="btnCompare">◀▶ Compare</button>
@@ -665,11 +666,11 @@ function fitToCanvas() {
 }
 
 // Paint
-depthCanvas.addEventListener('mousedown', e=>{state.painting=true;paint(e);});
+depthCanvas.addEventListener('mousedown', e=>{if(focusTap(e))return;state.painting=true;paint(e);});
 depthCanvas.addEventListener('mousemove', e=>{if(state.painting)paint(e);});
 depthCanvas.addEventListener('mouseup',   ()=>state.painting=false);
 depthCanvas.addEventListener('mouseleave',()=>state.painting=false);
-depthCanvas.addEventListener('touchstart',e=>{e.preventDefault();state.painting=true;paint(e.touches[0]);},{passive:false});
+depthCanvas.addEventListener('touchstart',e=>{e.preventDefault();if(focusTap(e.touches[0]))return;state.painting=true;paint(e.touches[0]);},{passive:false});
 depthCanvas.addEventListener('touchmove', e=>{e.preventDefault();if(state.painting)paint(e.touches[0]);},{passive:false});
 depthCanvas.addEventListener('touchend',  ()=>state.painting=false);
 
@@ -923,6 +924,8 @@ document.getElementById("btnFind").addEventListener("click", async () => {
       if (p < 1) finderSay("Downloading the subject finder, once (46 MB): " + Math.round(p * 100) + "%");
       else finderSay("Finding the subject… (a few seconds)");
     });
+    state.subjectMask = m;                                 // Auto depth keeps the subject fully sharp
+    state.subjectMaskFor = state.image;
     const s = m.getContext("2d").getImageData(0, 0, w, h).data;
     const out = depthCtx.createImageData(w, h), d = out.data;
     for (let i = 0; i < w * h; i++) {
@@ -938,6 +941,136 @@ document.getElementById("btnFind").addEventListener("click", async () => {
   } finally {
     btn.disabled = false;
   }
+});
+
+// ── 🎯 Auto depth: a small AI (Depth Anything V2 Small) works out near and far, in this tab.
+// Then a tap chooses what is sharp; in front blurs a little, behind blurs more with distance,
+// like a real lens. Only the model is downloaded (26 MB, once); the photo stays here.
+const DEPTH = {
+  model: "https://the-artmedium.github.io/ImageStream/BokehProStudio/models/depth-finder.onnx",
+  side: 518, session: null, band: 0.06,
+};
+async function depthSession(onProgress) {
+  if (DEPTH.session) return DEPTH.session;
+  await finderLoadEngine();
+  ort.env.wasm.wasmPaths = FINDER.engine;
+  ort.env.wasm.numThreads = (self.crossOriginIsolated && navigator.hardwareConcurrency) ? Math.min(4, navigator.hardwareConcurrency) : 1;
+  let cache = null, bytes = null;
+  try { cache = await caches.open("bokehpro-depth-finder-1"); } catch (e) { cache = null; }
+  if (cache) { const hit = await cache.match(DEPTH.model); if (hit) bytes = new Uint8Array(await hit.arrayBuffer()); }
+  if (!bytes) {
+    const r = await fetch(DEPTH.model);
+    if (!r.ok) throw new Error("model " + r.status);
+    const total = +r.headers.get("Content-Length") || 26e6;
+    const reader = r.body.getReader(); const parts = []; let got = 0;
+    for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; onProgress && onProgress(Math.min(1, got / total)); }
+    bytes = new Uint8Array(got); let o = 0; for (const q of parts) { bytes.set(q, o); o += q.length; }
+    if (cache) { try { await cache.put(DEPTH.model, new Response(bytes.slice())); } catch (e) {} }
+  }
+  onProgress && onProgress(1);
+  DEPTH.session = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"] });
+  return DEPTH.session;
+}
+// the photo → Float32Array side×side, 1 = nearest, 0 = farthest
+async function findDepth(image, onProgress) {
+  const S = DEPTH.side, session = await depthSession(onProgress);
+  const c = document.createElement("canvas"); c.width = S; c.height = S;
+  const cx = c.getContext("2d", { willReadFrequently: true });
+  cx.drawImage(image, 0, 0, S, S);
+  const px = cx.getImageData(0, 0, S, S).data, n = S * S, x = new Float32Array(3 * n);
+  const mean = [0.485, 0.456, 0.406], std = [0.229, 0.224, 0.225];
+  for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) x[k * n + i] = (px[i * 4 + k] / 255 - mean[k]) / std[k];
+  const feeds = {}; feeds[session.inputNames[0]] = new ort.Tensor("float32", x, [1, 3, S, S]);
+  const out = (await session.run(feeds))[session.outputNames[0]].data;
+  let lo = Infinity, hi = -Infinity;
+  for (let i = 0; i < n; i++) { if (out[i] < lo) lo = out[i]; if (out[i] > hi) hi = out[i]; }
+  const d = new Float32Array(n);
+  for (let i = 0; i < n; i++) d[i] = (out[i] - lo) / Math.max(1e-6, hi - lo);
+  return d;
+}
+function depthAt(u, v) {                       // u, v in 0..1 → smooth value from the AI's map
+  const S = DEPTH.side, d = state.rawDepth;
+  const fx = Math.min(S - 1.001, Math.max(0, u * (S - 1))), fy = Math.min(S - 1.001, Math.max(0, v * (S - 1)));
+  const x0 = fx | 0, y0 = fy | 0, ax = fx - x0, ay = fy - y0, i = y0 * S + x0;
+  return (d[i] * (1 - ax) + d[i + 1] * ax) * (1 - ay) + (d[i + S] * (1 - ax) + d[i + S + 1] * ax) * ay;
+}
+function guessFocus() {
+  const d = state.rawDepth, S = DEPTH.side;
+  if (state.subjectMask && state.subjectMaskFor !== state.image) state.subjectMask = null;
+  if (state.subjectMask) {                     // the subject found earlier: focus on it
+    const m = state.subjectMask, mc = m.getContext("2d").getImageData(0, 0, m.width, m.height).data, vals = [];
+    for (let y = 0; y < m.height; y += 4) for (let x = 0; x < m.width; x += 4)
+      if (mc[(y * m.width + x) * 4] > 200) vals.push(depthAt(x / m.width, y / m.height));
+    if (vals.length > 20) { vals.sort((a, b) => a - b); return vals[vals.length >> 1]; }
+  }
+  // else: what is in the middle of the picture, where the subject usually is
+  const vals = [];
+  for (let v = 0.2; v <= 0.65; v += 0.03) for (let u = 0.3; u <= 0.7; u += 0.03) vals.push(depthAt(u, v));
+  vals.sort((a, b) => a - b);
+  return vals[Math.floor(vals.length * 0.6)];
+}
+// depth + the chosen focus → Editorial's map (white sharp; 0.5–1 in front; below 0.5 behind)
+function paintAutoDepth() {
+  const w = depthCanvas.width, h = depthCanvas.height, f = state.focus, band = DEPTH.band;
+  const out = depthCtx.createImageData(w, h), o = out.data;
+  let mk = null;
+  if (state.subjectMask) {
+    const m = document.createElement("canvas"); m.width = w; m.height = h;
+    const mx = m.getContext("2d", { willReadFrequently: true }); mx.drawImage(state.subjectMask, 0, 0, w, h);
+    mk = mx.getImageData(0, 0, w, h).data;
+  }
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const d = depthAt((x + 0.5) / w, (y + 0.5) / h), diff = d - f;
+    let g;
+    if (diff >= -band) {                        // in focus, or in front of it: a little near blur
+      const e = Math.min(1, Math.max(0, diff - band) / Math.max(0.05, 1 - f - band));
+      g = 1 - 0.5 * e;
+    } else {                                    // behind: more blur the farther away
+      const e = Math.min(1, (-diff - band) / Math.max(0.05, f - band));
+      g = 0.499 * (1 - Math.pow(e, 0.85));
+    }
+    const i = (y * w + x) * 4;
+    if (mk) { const s = mk[i] / 255; g = g * (1 - s) + s; }
+    const v = Math.round(g * 255);
+    o[i] = o[i + 1] = o[i + 2] = v; o[i + 3] = 230;
+  }
+  depthCtx.globalCompositeOperation = "source-over";
+  depthCtx.putImageData(out, 0, 0);
+}
+function focusTap(e) {                          // while choosing focus, a tap sets it
+  if (!state.focusMode || !state.rawDepth) return false;
+  const r = depthCanvas.getBoundingClientRect();
+  const u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
+  const vals = [];
+  for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) vals.push(depthAt(u + dx * 0.004, v + dy * 0.004));
+  vals.sort((a, b) => a - b);
+  state.focus = vals[12];
+  paintAutoDepth();
+  finderSay("Sharp there. Tap somewhere else to move the focus, or press Apply.", 4000);
+  return true;
+}
+document.querySelectorAll(".depth-btn").forEach(b => b.addEventListener("click", () => { state.focusMode = false; }));
+document.getElementById("btnDepth").addEventListener("click", async () => {
+  if (!state.image) { finderSay("Open a photo first.", 2500); return; }
+  const btn = document.getElementById("btnDepth");
+  btn.disabled = true;
+  try {
+    if (!state.rawDepth || state.rawDepthFor !== state.image) {
+      finderSay(DEPTH.session ? "Working out near and far…" : "Getting the depth finder ready…");
+      state.rawDepth = await findDepth(state.image, p => {
+        if (p < 1) finderSay("Downloading the depth finder, once (26 MB): " + Math.round(p * 100) + "%");
+        else finderSay("Working out near and far… (a few seconds)");
+      });
+      state.rawDepthFor = state.image;
+      state.focus = guessFocus();
+    }
+    paintAutoDepth();
+    state.focusMode = true;
+    finderSay("Tap what should be sharp. Then press Apply. To paint by hand, pick a tone.", 6000);
+  } catch (e) {
+    console.error(e);
+    finderSay("The depth finder needs the internet the first time, to download it. Your photo stays here; you can still paint by hand.", 7000);
+  } finally { btn.disabled = false; }
 });
 </script>
 </body>
