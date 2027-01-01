@@ -11,7 +11,7 @@ a = Analysis(
         ('resources/models/*', 'resources/models'),          # the small offline face finder
         ('resources/manuals/*', 'resources/manuals'),        # 📖 the one-page picture guides
     ],
-    hiddenimports=['rawpy', 'cv2', 'numpy', 'PIL', 'piexif', 'exifread'],
+    hiddenimports=['rawpy', 'cv2', 'numpy', 'PIL', 'piexif', 'exifread', 'onnxruntime'],
     hookspath=[],
     runtime_hooks=[],
     excludes=[],

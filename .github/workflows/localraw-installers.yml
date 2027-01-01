@@ -40,6 +40,13 @@ jobs:
       - name: Check the how-to guides are inside
         working-directory: _src/LocalRAW
         run: if (!(Test-Path dist/LocalRAW/_internal/resources/manuals/LocalRAW-how-to-use-EN.html)) { Write-Error "The how-to guides are missing"; exit 1 }
+      - name: Self-test of the built program (depth of field and edits)
+        working-directory: _src/LocalRAW
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath dist/LocalRAW/LocalRAW.exe -ArgumentList "--selftest" -Wait -PassThru -NoNewWindow
+          if ($p.ExitCode -ne 0) { Write-Error "The built LocalRAW failed its self-test"; exit 1 }
+          Write-Host "Self-test passed"
       - name: Install Inno Setup
         run: choco install innosetup -y --no-progress
       - name: Build the installer
@@ -108,6 +115,9 @@ jobs:
       - name: Check the how-to guides are inside
         working-directory: _src/LocalRAW
         run: ls dist/LocalRAW.app/Contents/Resources/resources/manuals/LocalRAW-how-to-use-EN.html || ls dist/LocalRAW.app/Contents/Frameworks/resources/manuals/LocalRAW-how-to-use-EN.html
+      - name: Self-test of the built app (depth of field and edits)
+        working-directory: _src/LocalRAW
+        run: dist/LocalRAW.app/Contents/MacOS/LocalRAW --selftest
       - name: Older Macs (Intel) - check every part of the app runs on macOS 12
         if: matrix.runner == 'macos-15-intel'
         working-directory: _src/LocalRAW
